@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BasmaSoft — شركة برمجيات وحلول رقمية متكاملة</title>
+    <meta
+      name="description"
+      content="BasmaSoft شركة برمجيات وحلول تقنية متخصصة في تطوير الأنظمة المحاسبية وERP ونقاط البيع وتطبيقات Android والمتاجر والمواقع الإلكترونية."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BasmaSoft" />
+    <meta property="og:title" content="BasmaSoft — شركة برمجيات وحلول رقمية متكاملة" />
+    <meta
+      property="og:description"
+      content="من الفكرة إلى النظام: أنظمة محاسبية وERP، نقاط بيع، تطبيقات Android، متاجر إلكترونية، ومنتجات رقمية تشمل CardBox وMister Smart."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BasmaSoft — شركة برمجيات وحلول رقمية متكاملة" />
+    <meta
+      name="twitter:description"
+      content="من الفكرة إلى النظام: أنظمة برمجية مخصصة ومنتجات رقمية للأعمال من BasmaSoft."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('basmasoft-theme') || 'system';
+          var isDark =
+            pref === 'dark' ||
+            (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var lang = localStorage.getItem('basmasoft-lang') || 'ar';
+          root.lang = lang === 'en' ? 'en' : 'ar';
+          root.dir = lang === 'en' ? 'ltr' : 'rtl';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "BasmaSoft",
+        "url": "https://basmasoft.com",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+977480898998",
+            "contactType": "customer service"
+          },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+967771116809",
+            "contactType": "customer service"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased selection:bg-[var(--brand)] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "BasmaSoft — منصة الشركة والحلول الرقمية",
+  "description": "الموقع الرسمي لشركة BasmaSoft للبرمجيات والحلول الرقمية مع مختبر الحلول التفاعلي ومعاينة المنتجات ولوحة إدارة المحتوى والطلبات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
