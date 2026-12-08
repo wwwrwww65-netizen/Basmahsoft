@@ -333,6 +333,16 @@ export function SolutionLab({
         }),
       });
 
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          t(
+            'هذه نسخة معاينة ثابتة بدون خادم خلفي مفعل. يرجى التواصل مباشرة عبر أرقام خدمة العملاء: 00977480898998 أو 00967771116809.',
+            'This static preview does not have a live backend server attached. Please contact customer service directly at 00977480898998 or 00967771116809.'
+          )
+        );
+      }
+
       const body = await res.json();
       if (!res.ok) {
         throw new Error(body.error || t('تعذر إرسال الطلب. تحقق من البيانات.', 'Failed to submit request.'));

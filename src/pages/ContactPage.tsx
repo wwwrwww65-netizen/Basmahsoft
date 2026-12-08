@@ -55,6 +55,16 @@ export function ContactPage() {
         }),
       });
 
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          t(
+            'هذه نسخة معاينة ثابتة بدون خادم خلفي مفعل. يرجى الاتصال مباشرة على 00977480898998 أو 00967771116809.',
+            'This static preview does not have a live backend server attached. Please call 00977480898998 or 00967771116809 directly.'
+          )
+        );
+      }
+
       const body = await res.json();
       if (!res.ok) {
         throw new Error(body.error || t('تعذر إرسال الرسالة. تحقق من المدخلات.', 'Failed to send inquiry.'));

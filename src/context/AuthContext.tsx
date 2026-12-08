@@ -33,6 +33,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await fetch('/api/admin/me', {
         headers: { Authorization: `Bearer ${token}` },
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('لوحة الإدارة تتطلب تشغيل الخادم الخلفي وقاعدة البيانات.');
+      }
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || 'تعذر التحقق من صلاحيات الحساب.');
