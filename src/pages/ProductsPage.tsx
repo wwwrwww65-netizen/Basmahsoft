@@ -27,7 +27,7 @@ export function ProductsPage() {
         )}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-12">
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-18 space-y-12">
         <SectionReveal>
           <div className="max-w-3xl space-y-4">
             <div className="text-xs font-semibold text-[var(--brand)]">

@@ -28,7 +28,7 @@ export function ScrollProgressBeam() {
 export function GlowingSectionDivider() {
   return (
     <div aria-hidden="true" className="relative h-px w-full overflow-hidden bg-[var(--border-hairline)]">
-      <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[var(--brand)] to-transparent animate-beam-scan opacity-80" />
+      <div className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[var(--brand)] to-transparent animate-beam-scan opacity-85" />
     </div>
   );
 }
@@ -40,7 +40,7 @@ export function SectionReveal({
   children,
   className = '',
   delay = 0,
-  yOffset = 26,
+  yOffset = 22,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -51,8 +51,8 @@ export function SectionReveal({
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.58, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.52, delay, ease: [0.16, 1, 0.3, 1] }}
       className={className}
     >
       {children}
@@ -61,36 +61,9 @@ export function SectionReveal({
 }
 
 /**
- * Scroll-linked vertical depth shift for showcase frames & architecture stages.
- */
-export function ParallaxFloat({
-  children,
-  className = '',
-  offset = 24,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  offset?: number;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
-  const smoothY = useSpring(y, { stiffness: 120, damping: 24 });
-
-  return (
-    <motion.div ref={ref} style={{ y: smoothY }} className={className}>
-      {children}
-    </motion.div>
-  );
-}
-
-/**
  * Precision Engineering SpotlightCard:
- * Frosted glass surface with mouse-tracking radial illumination, luminous edge sweep,
- * and subtle 3D physical micro-tilt on fine-pointer devices.
+ * Sculpted frosted glass container with mouse-tracking radial illumination,
+ * luminous edge sweep, and compositor-safe perspective micro-tilt (no preserve-3d clipping bug).
  */
 export function SpotlightCard({
   children,
@@ -106,8 +79,8 @@ export function SpotlightCard({
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [3.5, -3.5]), { stiffness: 220, damping: 24 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-3.5, 3.5]), { stiffness: 220, damping: 24 });
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [2.8, -2.8]), { stiffness: 220, damping: 24 });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-2.8, 2.8]), { stiffness: 220, damping: 24 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -128,15 +101,15 @@ export function SpotlightCard({
   };
 
   return (
-    <div style={{ perspective: '1000px' }} className="h-full">
+    <div style={{ perspective: '1100px' }} className="h-full">
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={enableTilt ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
-        whileHover={{ y: -5 }}
+        style={enableTilt ? { rotateX, rotateY } : undefined}
+        whileHover={{ y: -4 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative overflow-hidden glass-panel shadow-[0_12px_36px_-18px_rgba(15,23,42,0.16)] dark:shadow-[0_18px_46px_-20px_rgba(0,0,0,0.65)] ${className}`}
+        className={`relative overflow-hidden glass-panel ${className}`}
       >
         {/* Dynamic luminous border highlight following pointer */}
         <div
@@ -189,8 +162,8 @@ export function MagneticLink({
     if (!rect) return;
     const dx = e.clientX - (rect.left + rect.width / 2);
     const dy = e.clientY - (rect.top + rect.height / 2);
-    x.set(dx * 0.18);
-    y.set(dy * 0.18);
+    x.set(dx * 0.16);
+    y.set(dy * 0.16);
   };
 
   const handleMouseLeave = () => {
@@ -220,7 +193,7 @@ export function ArchitecturalMarquee({ items }: { items: string[] }) {
   const repeated = [...items, ...items];
 
   return (
-    <div className="relative overflow-hidden border-y border-[var(--border-hairline)] glass-panel py-4 select-none">
+    <div className="relative overflow-hidden border-y border-[var(--border-hairline)] glass-panel-strong py-4 select-none">
       <span className="sr-only">{items.join(' - ')}</span>
 
       <div

@@ -6,10 +6,9 @@ interface StarNode {
   y: number;
   vx: number;
   vy: number;
-  depth: number; // 0.35 (far) to 1.0 (near)
+  depth: number;
   radius: number;
   hueType: 0 | 1 | 2;
-  glyph?: string;
 }
 
 interface EnergyPacket {
@@ -28,17 +27,88 @@ interface ClickRipple {
   alpha: number;
 }
 
-const ENGINEERING_GLYPHS = ['{ }', '</>', 'API', 'SQL', 'ERP', 'POS', '01', 'SYS'];
+interface FloatingPolyhedron {
+  xFrac: number;
+  yFrac: number;
+  size: number;
+  rotX: number;
+  rotY: number;
+  rotZ: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  shape: 'cube' | 'octahedron';
+  scrollSpeed: number;
+  colorType: 0 | 1;
+}
+
+interface CodeDrop {
+  x: number;
+  y: number;
+  speed: number;
+  token: string;
+  alpha: number;
+}
+
+const CODE_TOKENS = [
+  'const',
+  'async',
+  'await',
+  'SELECT',
+  '{ }',
+  '</>',
+  '=>',
+  'API',
+  'SQL',
+  'ERP',
+  'POS',
+  'JWT',
+  '0x1F',
+  'sync()',
+  'type',
+];
+
+const CUBE_VERTS: Array<[number, number, number]> = [
+  [-1, -1, -1],
+  [1, -1, -1],
+  [1, 1, -1],
+  [-1, 1, -1],
+  [-1, -1, 1],
+  [1, -1, 1],
+  [1, 1, 1],
+  [-1, 1, 1],
+];
+
+const CUBE_EDGES: Array<[number, number]> = [
+  [0, 1], [1, 2], [2, 3], [3, 0],
+  [4, 5], [5, 6], [6, 7], [7, 4],
+  [0, 4], [1, 5], [2, 6], [3, 7],
+];
+
+const OCTA_VERTS: Array<[number, number, number]> = [
+  [0, -1.35, 0],
+  [1.1, 0, 0],
+  [0, 0, 1.1],
+  [-1.1, 0, 0],
+  [0, 0, -1.1],
+  [0, 1.35, 0],
+];
+
+const OCTA_EDGES: Array<[number, number]> = [
+  [0, 1], [0, 2], [0, 3], [0, 4],
+  [5, 1], [5, 2], [5, 3], [5, 4],
+  [1, 2], [2, 3], [3, 4], [4, 1],
+];
 
 /**
- * Full-viewport fixed interactive engineering backdrop active across the entire website.
+ * Full-viewport fixed interactive engineering canvas active across every page.
  * Renders:
- * 1. Drifting Light/Dark calibrated luminous aura fields
- * 2. Scroll-reactive 3D architectural perspective grid
- * 3. Multi-depth pointer-reactive neural/circuit topology with live glowing data packets
- * 4. Subtle drifting software architecture glyphs
- * 5. Click-triggered geometric sonar ripples
- * Respects prefers-reduced-motion and pauses when tab is hidden.
+ * 1. Vivid Light/Dark calibrated multi-orb luminous aura mesh
+ * 2. Scroll-linked architectural grid with pointer-lit intersections
+ * 3. Real 3D-projected rotating wireframe cubes & octahedra with parallax scroll
+ * 4. Ambient vertical code-syntax tokens drifting gently across edges
+ * 5. Multi-depth neural/circuit topology with fast glowing data packets
+ * 6. Click-triggered geometric sonar ripples
  */
 export function GlobalEngineeringCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -64,22 +134,91 @@ export function GlobalEngineeringCanvas() {
     let nodes: StarNode[] = [];
     let packets: EnergyPacket[] = [];
     let ripples: ClickRipple[] = [];
+    let codeDrops: CodeDrop[] = [];
 
-    const initNodes = () => {
-      const count = width < 640 ? 34 : width < 1100 ? 58 : 78;
+    const polyhedra: FloatingPolyhedron[] = [
+      {
+        xFrac: 0.1,
+        yFrac: 0.24,
+        size: 46,
+        rotX: 0.4,
+        rotY: 0.8,
+        rotZ: 0.2,
+        vx: 0.0055,
+        vy: 0.0075,
+        vz: 0.003,
+        shape: 'octahedron',
+        scrollSpeed: 0.09,
+        colorType: 0,
+      },
+      {
+        xFrac: 0.9,
+        yFrac: 0.19,
+        size: 42,
+        rotX: 0.9,
+        rotY: 0.2,
+        rotZ: 0.5,
+        vx: 0.0045,
+        vy: -0.0065,
+        vz: 0.0035,
+        shape: 'cube',
+        scrollSpeed: 0.12,
+        colorType: 1,
+      },
+      {
+        xFrac: 0.87,
+        yFrac: 0.74,
+        size: 52,
+        rotX: 0.2,
+        rotY: 1.1,
+        rotZ: 0.7,
+        vx: -0.004,
+        vy: 0.006,
+        vz: -0.0025,
+        shape: 'octahedron',
+        scrollSpeed: 0.07,
+        colorType: 0,
+      },
+      {
+        xFrac: 0.13,
+        yFrac: 0.78,
+        size: 38,
+        rotX: 1.2,
+        rotY: 0.4,
+        rotZ: 0.1,
+        vx: 0.006,
+        vy: 0.005,
+        vz: 0.004,
+        shape: 'cube',
+        scrollSpeed: 0.11,
+        colorType: 1,
+      },
+    ];
+
+    const initScene = () => {
+      const count = width < 640 ? 32 : width < 1100 ? 54 : 74;
       nodes = Array.from({ length: count }, (_, i) => {
-        const depth = 0.4 + (i % 5) * 0.15;
+        const depth = 0.42 + (i % 5) * 0.14;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.52 * depth,
-          vy: (Math.random() - 0.5) * 0.45 * depth,
+          vx: (Math.random() - 0.5) * 0.5 * depth,
+          vy: (Math.random() - 0.5) * 0.44 * depth,
           depth,
-          radius: i % 6 === 0 ? 3.5 * depth : 2.1 * depth,
+          radius: i % 6 === 0 ? 3.5 * depth : 2.0 * depth,
           hueType: (i % 3) as 0 | 1 | 2,
-          glyph: i % 10 === 0 ? ENGINEERING_GLYPHS[(i / 10) % ENGINEERING_GLYPHS.length] : undefined,
         };
       });
+
+      const dropCount = width < 640 ? 10 : 22;
+      codeDrops = Array.from({ length: dropCount }, (_, i) => ({
+        x: ((i + 0.5) / dropCount) * width + (Math.random() - 0.5) * 35,
+        y: Math.random() * height,
+        speed: 0.35 + Math.random() * 0.55,
+        token: CODE_TOKENS[i % CODE_TOKENS.length],
+        alpha: 0.16 + Math.random() * 0.22,
+      }));
+
       packets = [];
     };
 
@@ -90,7 +229,7 @@ export function GlobalEngineeringCanvas() {
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initNodes();
+      initScene();
     };
 
     resize();
@@ -110,9 +249,9 @@ export function GlobalEngineeringCanvas() {
       ripples.push({
         x: e.clientX,
         y: e.clientY,
-        radius: 6,
-        maxRadius: Math.min(width, height) * 0.34,
-        alpha: isDark ? 0.55 : 0.38,
+        radius: 8,
+        maxRadius: Math.min(width, height) * 0.36,
+        alpha: isDark ? 0.58 : 0.42,
       });
       if (ripples.length > 5) ripples.shift();
     };
@@ -129,6 +268,83 @@ export function GlobalEngineeringCanvas() {
 
     let tick = 0;
 
+    const projectAndDrawPolyhedron = (p: FloatingPolyhedron, scrollOffset: number) => {
+      if (!prefersReducedMotion) {
+        p.rotX += p.vx;
+        p.rotY += p.vy;
+        p.rotZ += p.vz;
+      }
+
+      const cx =
+        p.xFrac * width +
+        (pointer.active ? ((pointer.x - width * 0.5) / width) * -28 : 0);
+      const rawY = (p.yFrac * height - scrollOffset * p.scrollSpeed) % (height + 180);
+      const cy = rawY < -90 ? rawY + height + 180 : rawY;
+
+      const verts = p.shape === 'cube' ? CUBE_VERTS : OCTA_VERTS;
+      const edges = p.shape === 'cube' ? CUBE_EDGES : OCTA_EDGES;
+      const scale = width < 640 ? p.size * 0.65 : p.size;
+
+      const cosX = Math.cos(p.rotX);
+      const sinX = Math.sin(p.rotX);
+      const cosY = Math.cos(p.rotY);
+      const sinY = Math.sin(p.rotY);
+      const cosZ = Math.cos(p.rotZ);
+      const sinZ = Math.sin(p.rotZ);
+
+      const projected: Array<[number, number]> = verts.map(([x0, y0, z0]) => {
+        // Rotate X
+        const y1 = y0 * cosX - z0 * sinX;
+        const z1 = y0 * sinX + z0 * cosX;
+        // Rotate Y
+        const x2 = x0 * cosY + z1 * sinY;
+        const z2 = -x0 * sinY + z1 * cosY;
+        // Rotate Z
+        const x3 = x2 * cosZ - y1 * sinZ;
+        const y3 = x2 * sinZ + y1 * cosZ;
+
+        const fov = 3.8;
+        const persp = fov / (fov + z2 * 0.55);
+        return [cx + x3 * scale * persp, cy + y3 * scale * persp];
+      });
+
+      ctx.save();
+      ctx.strokeStyle =
+        p.colorType === 0
+          ? isDark
+            ? 'rgba(59, 130, 246, 0.38)'
+            : 'rgba(29, 78, 216, 0.28)'
+          : isDark
+            ? 'rgba(45, 212, 191, 0.36)'
+            : 'rgba(13, 148, 136, 0.26)';
+      ctx.lineWidth = 1.25;
+
+      for (const [i, j] of edges) {
+        const [x1, y1] = projected[i];
+        const [x2, y2] = projected[j];
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+
+      // Glowing vertices
+      ctx.fillStyle =
+        p.colorType === 0
+          ? isDark
+            ? 'rgba(96, 165, 250, 0.78)'
+            : 'rgba(29, 78, 216, 0.58)'
+          : isDark
+            ? 'rgba(45, 212, 191, 0.78)'
+            : 'rgba(13, 148, 136, 0.58)';
+      for (const [px, py] of projected) {
+        ctx.beginPath();
+        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
     const drawPerspectiveGrid = (scrollOffset: number) => {
       const gridSpacing = width < 640 ? 52 : 64;
       const offsetY = (scrollOffset * 0.22) % gridSpacing;
@@ -137,7 +353,6 @@ export function GlobalEngineeringCanvas() {
       ctx.lineWidth = 1;
       ctx.strokeStyle = isDark ? 'rgba(59, 130, 246, 0.085)' : 'rgba(29, 78, 216, 0.065)';
 
-      // Vertical architectural lines
       for (let x = 0; x <= width; x += gridSpacing) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -145,7 +360,6 @@ export function GlobalEngineeringCanvas() {
         ctx.stroke();
       }
 
-      // Horizontal scrolling architectural lines
       for (let y = -offsetY; y <= height; y += gridSpacing) {
         ctx.beginPath();
         ctx.moveTo(0, y);
@@ -153,7 +367,6 @@ export function GlobalEngineeringCanvas() {
         ctx.stroke();
       }
 
-      // Subtle glowing intersections near pointer
       if (pointer.active && !prefersReducedMotion) {
         const startX = Math.max(0, Math.floor((pointer.x - 190) / gridSpacing) * gridSpacing);
         const endX = Math.min(width, pointer.x + 190);
@@ -161,8 +374,8 @@ export function GlobalEngineeringCanvas() {
         for (let x = startX; x <= endX; x += gridSpacing) {
           for (let y = baseOffset; y <= height; y += gridSpacing) {
             const dist = Math.hypot(x - pointer.x, y - pointer.y);
-            if (dist < 180) {
-              const strength = 1 - dist / 180;
+            if (dist < 185) {
+              const strength = 1 - dist / 185;
               ctx.fillStyle = isDark
                 ? `rgba(45, 212, 191, ${(strength * 0.65).toFixed(3)})`
                 : `rgba(29, 78, 216, ${(strength * 0.45).toFixed(3)})`;
@@ -186,7 +399,7 @@ export function GlobalEngineeringCanvas() {
       smoothScrollY += (scrollY - smoothScrollY) * 0.08;
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Living Multi-Orb Luminous Mesh Background (vivid in both Light & Dark modes)
+      // 1. Multi-Orb Luminous Mesh Background
       const orb1X = width * (0.18 + Math.sin(tick * 0.0045) * 0.12);
       const orb1Y = height * (0.22 + Math.cos(tick * 0.0038) * 0.1);
       const grad1 = ctx.createRadialGradient(orb1X, orb1Y, 0, orb1X, orb1Y, Math.max(width, height) * 0.52);
@@ -205,30 +418,51 @@ export function GlobalEngineeringCanvas() {
       ctx.fillStyle = grad2;
       ctx.fillRect(0, 0, width, height);
 
-      const orb3X = width * (0.5 + Math.sin(tick * 0.0028 + 1.5) * 0.2);
-      const orb3Y = height * (0.85 - ((smoothScrollY * 0.00025) % 0.65));
-      const grad3 = ctx.createRadialGradient(orb3X, orb3Y, 0, orb3X, orb3Y, width * 0.42);
-      grad3.addColorStop(0, isDark ? 'rgba(129, 140, 248, 0.14)' : 'rgba(79, 70, 229, 0.09)');
-      grad3.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = grad3;
-      ctx.fillRect(0, 0, width, height);
-
       // 2. Scroll-linked Architectural Grid
       drawPerspectiveGrid(smoothScrollY);
 
-      // 3. Pointer Interactive Energy Field
+      // 3. Ambient Drifting Code Syntax Streams
+      ctx.save();
+      ctx.font = '600 11px "IBM Plex Mono", ui-monospace, monospace';
+      for (const drop of codeDrops) {
+        if (!prefersReducedMotion) {
+          drop.y += drop.speed;
+          if (drop.y > height + 30) {
+            drop.y = -20;
+            drop.token = CODE_TOKENS[Math.floor(Math.random() * CODE_TOKENS.length)];
+          }
+        }
+        const nearCursor = pointer.active && Math.hypot(drop.x - pointer.x, drop.y - pointer.y) < 175;
+        const alpha = nearCursor ? Math.min(drop.alpha * 2.4, 0.78) : drop.alpha;
+        ctx.fillStyle = nearCursor
+          ? isDark
+            ? `rgba(45, 212, 191, ${alpha.toFixed(3)})`
+            : `rgba(29, 78, 216, ${alpha.toFixed(3)})`
+          : isDark
+            ? `rgba(148, 163, 184, ${alpha.toFixed(3)})`
+            : `rgba(30, 64, 175, ${(alpha * 0.85).toFixed(3)})`;
+        ctx.fillText(drop.token, drop.x, drop.y);
+      }
+      ctx.restore();
+
+      // 4. Real 3D-Projected Rotating Wireframe Cubes & Octahedra
+      for (const poly of polyhedra) {
+        projectAndDrawPolyhedron(poly, smoothScrollY);
+      }
+
+      // 5. Pointer Interactive Aura
       if (pointer.active && !prefersReducedMotion) {
-        const pGrad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 290);
-        pGrad.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.20)' : 'rgba(29, 78, 216, 0.12)');
+        const pGrad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 280);
+        pGrad.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.19)' : 'rgba(29, 78, 216, 0.11)');
         pGrad.addColorStop(0.5, isDark ? 'rgba(45, 212, 191, 0.08)' : 'rgba(13, 148, 136, 0.05)');
         pGrad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = pGrad;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 4. Click Shockwave Ripples
+      // 6. Click Sonar Ripples
       ripples = ripples.filter((r) => {
-        r.radius += 5.2;
+        r.radius += 5.4;
         r.alpha *= 0.945;
         if (r.radius >= r.maxRadius || r.alpha < 0.015) return false;
         ctx.beginPath();
@@ -241,8 +475,8 @@ export function GlobalEngineeringCanvas() {
         return true;
       });
 
-      // 5. Update 3D-depth Constellation Nodes
-      const maxDist = width < 640 ? 135 : 190;
+      // 7. Neural Circuit Topology & High-Speed Energy Packets
+      const maxDist = width < 640 ? 130 : 185;
       const scrollParallax = (scrollY - smoothScrollY) * 0.18;
 
       if (!prefersReducedMotion) {
@@ -267,7 +501,6 @@ export function GlobalEngineeringCanvas() {
         }
       }
 
-      // 6. Draw Dynamic Circuit Connections & Collect Active Pairs for Energy Packets
       const activePairs: Array<[number, number]> = [];
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -277,11 +510,11 @@ export function GlobalEngineeringCanvas() {
           if (dist < maxDist) {
             const nearCursor =
               pointer.active &&
-              (Math.hypot(a.x - pointer.x, a.y - pointer.y) < 200 ||
-                Math.hypot(b.x - pointer.x, b.y - pointer.y) < 200);
+              (Math.hypot(a.x - pointer.x, a.y - pointer.y) < 195 ||
+                Math.hypot(b.x - pointer.x, b.y - pointer.y) < 195);
 
-            const baseAlpha = (1 - dist / maxDist) * (isDark ? 0.42 : 0.28);
-            const alpha = nearCursor ? Math.min(baseAlpha * 1.8, 0.8) : baseAlpha;
+            const baseAlpha = (1 - dist / maxDist) * (isDark ? 0.38 : 0.25);
+            const alpha = nearCursor ? Math.min(baseAlpha * 1.8, 0.78) : baseAlpha;
 
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -293,7 +526,7 @@ export function GlobalEngineeringCanvas() {
               : isDark
                 ? `rgba(96, 165, 250, ${alpha.toFixed(3)})`
                 : `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = nearCursor ? 1.45 : 1;
+            ctx.lineWidth = nearCursor ? 1.4 : 1;
             ctx.stroke();
 
             if (activePairs.length < 55 && dist > 55) {
@@ -303,7 +536,6 @@ export function GlobalEngineeringCanvas() {
         }
       }
 
-      // 7. Spawn & Animate High-Speed Glowing Data Packets along Circuit Edges
       if (!prefersReducedMotion && tick % 14 === 0 && packets.length < 24 && activePairs.length > 0) {
         const [fromIdx, toIdx] = activePairs[Math.floor(Math.random() * activePairs.length)];
         packets.push({
@@ -328,7 +560,6 @@ export function GlobalEngineeringCanvas() {
         const tx = a.x + (b.x - a.x) * tailP;
         const ty = a.y + (b.y - a.y) * tailP;
 
-        // Luminous trailing streak
         const tailGrad = ctx.createLinearGradient(tx, ty, px, py);
         if (p.colorType === 0) {
           tailGrad.addColorStop(0, 'rgba(45, 212, 191, 0)');
@@ -344,8 +575,7 @@ export function GlobalEngineeringCanvas() {
         ctx.lineWidth = 2.2;
         ctx.stroke();
 
-        // Glowing packet head
-        const halo = ctx.createRadialGradient(px, py, 0, px, py, 11);
+        const halo = ctx.createRadialGradient(px, py, 0, px, py, 10);
         halo.addColorStop(
           0,
           p.colorType === 0
@@ -359,51 +589,37 @@ export function GlobalEngineeringCanvas() {
         halo.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(px, py, 11, 0, Math.PI * 2);
+        ctx.arc(px, py, 10, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = isDark ? '#FFFFFF' : '#0F172A';
         ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.1, 0, Math.PI * 2);
         ctx.fill();
         return true;
       });
 
-      // 8. Draw Nodes & Floating Engineering Glyphs
-      ctx.font = '600 10px "IBM Plex Mono", ui-monospace, monospace';
       for (const n of nodes) {
-        const nearPointer = pointer.active && Math.hypot(pointer.x - n.x, pointer.y - n.y) < 170;
+        const nearPointer = pointer.active && Math.hypot(pointer.x - n.x, pointer.y - n.y) < 165;
         const r = nearPointer ? n.radius * 1.55 : n.radius;
 
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
         if (n.hueType === 0) {
-          ctx.fillStyle = isDark ? 'rgba(45, 212, 191, 0.88)' : 'rgba(13, 148, 136, 0.72)';
+          ctx.fillStyle = isDark ? 'rgba(45, 212, 191, 0.86)' : 'rgba(13, 148, 136, 0.7)';
         } else if (n.hueType === 1) {
-          ctx.fillStyle = isDark ? 'rgba(96, 165, 250, 0.85)' : 'rgba(29, 78, 216, 0.68)';
+          ctx.fillStyle = isDark ? 'rgba(96, 165, 250, 0.84)' : 'rgba(29, 78, 216, 0.66)';
         } else {
-          ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.82)' : 'rgba(79, 70, 229, 0.64)';
+          ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.8)' : 'rgba(79, 70, 229, 0.62)';
         }
         ctx.fill();
 
-        // Outer ring on hero-tier nodes
         if (n.radius > 2.6 || nearPointer) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, r + 4, 0, Math.PI * 2);
           ctx.strokeStyle = isDark ? 'rgba(96, 165, 250, 0.28)' : 'rgba(29, 78, 216, 0.22)';
           ctx.lineWidth = 1;
           ctx.stroke();
-        }
-
-        if (n.glyph) {
-          ctx.fillStyle = nearPointer
-            ? isDark
-              ? 'rgba(45, 212, 191, 0.85)'
-              : 'rgba(29, 78, 216, 0.75)'
-            : isDark
-              ? 'rgba(148, 163, 184, 0.34)'
-              : 'rgba(30, 58, 138, 0.28)';
-          ctx.fillText(n.glyph, n.x + 8, n.y + 3);
         }
       }
 

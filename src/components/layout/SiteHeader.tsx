@@ -63,7 +63,7 @@ export function SiteHeader() {
             : 'bg-[var(--bg-canvas)]/45 backdrop-blur-md border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Clean single-line brand wordmark */}
           <Link
             to="/"

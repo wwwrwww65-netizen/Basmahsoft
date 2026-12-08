@@ -1,7 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Cpu, Database, Layers, ShieldCheck, Terminal } from 'lucide-react';
+import { CheckCircle2, Cpu, Database, Layers, Play, ShieldCheck, Terminal } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+
+interface CodeToken {
+  text: string;
+  kind?: 'kw' | 'fn' | 'str' | 'type' | 'plain';
+}
 
 interface ArchTrack {
   id: 'erp' | 'pos' | 'android' | 'web';
@@ -15,7 +20,9 @@ interface ArchTrack {
     descAr: string;
     descEn: string;
   }>;
-  codeLines: string[];
+  codeLines: CodeToken[][];
+  traceStepsAr: string[];
+  traceStepsEn: string[];
 }
 
 const ARCH_TRACKS: ArchTrack[] = [
@@ -55,16 +62,69 @@ const ARCH_TRACKS: ArchTrack[] = [
       },
     ],
     codeLines: [
-      'export async function postJournalEntry(tx: LedgerInput) {',
-      '  verifyRolePermission(tx.actor, "accounting.post");',
-      '  assertBalancedDebitCredit(tx.lines);',
-      '  return db.transaction(async (trx) => {',
-      '    const entry = await trx.insert(journalEntries).values(tx);',
-      '    await trx.updateInventoryLedger(tx.items);',
-      '    await trx.writeAuditTrail("JOURNAL_POSTED", entry.id);',
-      '    return { status: "committed", entryId: entry.id };',
-      '  });',
-      '}',
+      [
+        { text: 'export async function ', kind: 'kw' },
+        { text: 'postJournalEntry', kind: 'fn' },
+        { text: '(tx: ', kind: 'plain' },
+        { text: 'LedgerInput', kind: 'type' },
+        { text: ') {', kind: 'plain' },
+      ],
+      [
+        { text: '  ', kind: 'plain' },
+        { text: 'verifyRolePermission', kind: 'fn' },
+        { text: '(tx.actor, ', kind: 'plain' },
+        { text: '"accounting.post"', kind: 'str' },
+        { text: ');', kind: 'plain' },
+      ],
+      [
+        { text: '  ', kind: 'plain' },
+        { text: 'assertBalancedDebitCredit', kind: 'fn' },
+        { text: '(tx.lines);', kind: 'plain' },
+      ],
+      [
+        { text: '  return ', kind: 'kw' },
+        { text: 'db.', kind: 'plain' },
+        { text: 'transaction', kind: 'fn' },
+        { text: '(async (trx) => {', kind: 'kw' },
+      ],
+      [
+        { text: '    const ', kind: 'kw' },
+        { text: 'entry = await trx.', kind: 'plain' },
+        { text: 'insert', kind: 'fn' },
+        { text: '(journalEntries).values(tx);', kind: 'plain' },
+      ],
+      [
+        { text: '    await trx.', kind: 'plain' },
+        { text: 'updateInventoryLedger', kind: 'fn' },
+        { text: '(tx.items);', kind: 'plain' },
+      ],
+      [
+        { text: '    await trx.', kind: 'plain' },
+        { text: 'writeAuditTrail', kind: 'fn' },
+        { text: '(', kind: 'plain' },
+        { text: '"JOURNAL_POSTED"', kind: 'str' },
+        { text: ', entry.id);', kind: 'plain' },
+      ],
+      [
+        { text: '    return ', kind: 'kw' },
+        { text: '{ status: ', kind: 'plain' },
+        { text: '"committed"', kind: 'str' },
+        { text: ', entryId: entry.id };', kind: 'plain' },
+      ],
+      [{ text: '  });', kind: 'plain' }],
+      [{ text: '}', kind: 'plain' }],
+    ],
+    traceStepsAr: [
+      'التحقق من صلاحية الدور (RBAC)',
+      'فحص توازن القيد المحاسبي',
+      'ترحيل المخزون وقاعدة PostgreSQL',
+      'حفظ سجل التدقيق وإصدار النتيجة',
+    ],
+    traceStepsEn: [
+      'RBAC permission verified',
+      'Debit/Credit balance validated',
+      'Inventory & PostgreSQL committed',
+      'Audit trail persisted cleanly',
     ],
   },
   {
@@ -103,17 +163,56 @@ const ARCH_TRACKS: ArchTrack[] = [
       },
     ],
     codeLines: [
-      'export async function finalizePosReceipt(shift: ShiftSession) {',
-      '  const totals = computeTaxAndDiscounts(shift.cartItems);',
-      '  const receipt = await posStore.commitOrder({',
-      '    counterId: shift.counterId,',
-      '    paymentMethod: shift.method,',
-      '    netAmount: totals.net,',
-      '  });',
-      '  await dispatchReceiptPrint(receipt.serial);',
-      '  await syncInventoryStock(shift.cartItems);',
-      '  return receipt;',
-      '}',
+      [
+        { text: 'export async function ', kind: 'kw' },
+        { text: 'finalizePosReceipt', kind: 'fn' },
+        { text: '(shift: ', kind: 'plain' },
+        { text: 'ShiftSession', kind: 'type' },
+        { text: ') {', kind: 'plain' },
+      ],
+      [
+        { text: '  const ', kind: 'kw' },
+        { text: 'totals = ', kind: 'plain' },
+        { text: 'computeTotals', kind: 'fn' },
+        { text: '(shift.cartItems);', kind: 'plain' },
+      ],
+      [
+        { text: '  const ', kind: 'kw' },
+        { text: 'receipt = await posStore.', kind: 'plain' },
+        { text: 'commitOrder', kind: 'fn' },
+        { text: '({', kind: 'plain' },
+      ],
+      [{ text: '    counterId: shift.counterId,', kind: 'plain' }],
+      [{ text: '    paymentMethod: shift.method,', kind: 'plain' }],
+      [{ text: '    netAmount: totals.net,', kind: 'plain' }],
+      [{ text: '  });', kind: 'plain' }],
+      [
+        { text: '  await ', kind: 'kw' },
+        { text: 'dispatchReceiptPrint', kind: 'fn' },
+        { text: '(receipt.serial);', kind: 'plain' },
+      ],
+      [
+        { text: '  await ', kind: 'kw' },
+        { text: 'syncInventoryStock', kind: 'fn' },
+        { text: '(shift.cartItems);', kind: 'plain' },
+      ],
+      [
+        { text: '  return ', kind: 'kw' },
+        { text: 'receipt;', kind: 'plain' },
+      ],
+      [{ text: '}', kind: 'plain' }],
+    ],
+    traceStepsAr: [
+      'قراءة السلة وحساب الضرائب والخصم',
+      'توليد رقم الفاتورة وحفظها في الوردية',
+      'إرسال أمر الطباعة الحرارية',
+      'خصم الكميات ومزامنة المخزون المركزي',
+    ],
+    traceStepsEn: [
+      'Cart totals & discounts calculated',
+      'Receipt serial committed to shift',
+      'Thermal receipt print dispatched',
+      'Central branch inventory synced',
     ],
   },
   {
@@ -152,16 +251,57 @@ const ARCH_TRACKS: ArchTrack[] = [
       },
     ],
     codeLines: [
-      'router.post("/api/v1/orders", requireAuth, async (req, res) => {',
-      '  const payload = orderSchema.parse(req.body);',
-      '  const order = await orderService.createForUser({',
-      '    userId: req.user.uid,',
-      '    items: payload.items,',
-      '    channel: "android-client",',
-      '  });',
-      '  await notifyDispatchBoard(order.referenceCode);',
-      '  return res.status(201).json({ order });',
-      '});',
+      [
+        { text: 'router.', kind: 'plain' },
+        { text: 'post', kind: 'fn' },
+        { text: '(', kind: 'plain' },
+        { text: '"/api/v1/orders"', kind: 'str' },
+        { text: ', requireAuth, async (req, res) => {', kind: 'plain' },
+      ],
+      [
+        { text: '  const ', kind: 'kw' },
+        { text: 'payload = orderSchema.', kind: 'plain' },
+        { text: 'parse', kind: 'fn' },
+        { text: '(req.body);', kind: 'plain' },
+      ],
+      [
+        { text: '  const ', kind: 'kw' },
+        { text: 'order = await orderService.', kind: 'plain' },
+        { text: 'createForUser', kind: 'fn' },
+        { text: '({', kind: 'plain' },
+      ],
+      [{ text: '    userId: req.user.uid,', kind: 'plain' }],
+      [{ text: '    items: payload.items,', kind: 'plain' }],
+      [
+        { text: '    channel: ', kind: 'plain' },
+        { text: '"android-client"', kind: 'str' },
+        { text: ',', kind: 'plain' },
+      ],
+      [{ text: '  });', kind: 'plain' }],
+      [
+        { text: '  await ', kind: 'kw' },
+        { text: 'notifyDispatchBoard', kind: 'fn' },
+        { text: '(order.referenceCode);', kind: 'plain' },
+      ],
+      [
+        { text: '  return ', kind: 'kw' },
+        { text: 'res.status(201).', kind: 'plain' },
+        { text: 'json', kind: 'fn' },
+        { text: '({ order });', kind: 'plain' },
+      ],
+      [{ text: '});', kind: 'plain' }],
+    ],
+    traceStepsAr: [
+      'استلام الطلب من تطبيق Android',
+      'التحقق من التوكن JWT وصحة الحقول',
+      'إنشاء السجل وإشعار لوحة التحكم',
+      'إرجاع الاستجابة 201 JSON للتطبيق',
+    ],
+    traceStepsEn: [
+      'Request received from Android client',
+      'JWT token & Zod schema validated',
+      'Order saved & dispatch board notified',
+      '201 JSON response returned to device',
     ],
   },
   {
@@ -200,34 +340,106 @@ const ARCH_TRACKS: ArchTrack[] = [
       },
     ],
     codeLines: [
-      'export async function publishCatalogItem(dto: ProductInput) {',
-      '  const slug = generateCanonicalSlug(dto.nameEn);',
-      '  const saved = await cmsRepo.upsertProduct({',
-      '    ...dto, slug, status: "published",',
-      '  });',
-      '  await rebuildSitemapXml();',
-      '  await recordAdminAudit("PRODUCT_PUBLISHED", saved.id);',
-      '  return saved;',
-      '}',
+      [
+        { text: 'export async function ', kind: 'kw' },
+        { text: 'publishCatalogItem', kind: 'fn' },
+        { text: '(dto: ', kind: 'plain' },
+        { text: 'ProductInput', kind: 'type' },
+        { text: ') {', kind: 'plain' },
+      ],
+      [
+        { text: '  const ', kind: 'kw' },
+        { text: 'slug = ', kind: 'plain' },
+        { text: 'generateCanonicalSlug', kind: 'fn' },
+        { text: '(dto.nameEn);', kind: 'plain' },
+      ],
+      [
+        { text: '  const ', kind: 'kw' },
+        { text: 'saved = await cmsRepo.', kind: 'plain' },
+        { text: 'upsertProduct', kind: 'fn' },
+        { text: '({', kind: 'plain' },
+      ],
+      [
+        { text: '    ...dto, slug, status: ', kind: 'plain' },
+        { text: '"published"', kind: 'str' },
+        { text: ',', kind: 'plain' },
+      ],
+      [{ text: '  });', kind: 'plain' }],
+      [
+        { text: '  await ', kind: 'kw' },
+        { text: 'rebuildSitemapXml', kind: 'fn' },
+        { text: '();', kind: 'plain' },
+      ],
+      [
+        { text: '  await ', kind: 'kw' },
+        { text: 'recordAdminAudit', kind: 'fn' },
+        { text: '(', kind: 'plain' },
+        { text: '"PRODUCT_PUBLISHED"', kind: 'str' },
+        { text: ', saved.id);', kind: 'plain' },
+      ],
+      [
+        { text: '  return ', kind: 'kw' },
+        { text: 'saved;', kind: 'plain' },
+      ],
+      [{ text: '}', kind: 'plain' }],
+    ],
+    traceStepsAr: [
+      'توليد الرابط القياسي Canonical Slug',
+      'حفظ المنتج في قاعدة بيانات CMS',
+      'تحديث خريطة الموقع sitemap.xml',
+      'تسجيل العملية وإتاحة الصفحة مباشرة',
+    ],
+    traceStepsEn: [
+      'Canonical SEO slug generated',
+      'Catalog entry saved in CMS database',
+      'Dynamic sitemap.xml refreshed',
+      'Audit recorded & storefront updated',
     ],
   },
 ];
 
 const LAYER_ICONS = [Layers, ShieldCheck, Cpu, Database];
 
+const tokenClass = (kind?: CodeToken['kind']) => {
+  if (kind === 'kw') return 'text-violet-400';
+  if (kind === 'fn') return 'text-sky-300';
+  if (kind === 'str') return 'text-emerald-300';
+  if (kind === 'type') return 'text-amber-300';
+  return 'text-slate-200';
+};
+
 export function EngineeringArchitectureLive() {
   const { lang, t } = useLanguage();
   const [activeId, setActiveId] = useState<ArchTrack['id']>('erp');
+  const [activeStage, setActiveStage] = useState<number>(0);
+  const [simRunId, setSimRunId] = useState<number>(0);
+
   const current = ARCH_TRACKS.find((x) => x.id === activeId) || ARCH_TRACKS[0];
+
+  // Auto-step through the 4 architecture layers cleanly to demonstrate live execution flow
+  useEffect(() => {
+    setActiveStage(0);
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActiveStage(3);
+      return;
+    }
+    const timers: number[] = [];
+    for (let step = 1; step <= 3; step++) {
+      timers.push(window.setTimeout(() => setActiveStage(step), step * 680));
+    }
+    return () => timers.forEach((id) => window.clearTimeout(id));
+  }, [activeId, simRunId]);
+
+  const traces = lang === 'ar' ? current.traceStepsAr : current.traceStepsEn;
 
   return (
     <div className="rounded-3xl border glass-panel-strong overflow-hidden shadow-[0_24px_64px_-22px_rgba(15,23,42,0.18)] dark:shadow-[0_28px_72px_-22px_rgba(0,0,0,0.75)]">
       {/* Header & Interactive Domain Tabs */}
       <div className="p-6 sm:p-8 border-b border-[var(--border-hairline)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--brand)]">
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)]">
             <Terminal className="w-4 h-4" aria-hidden="true" />
-            <span>{t('الهندسة من الداخل — معمارية أنظمة BasmaSoft', 'Inside the Architecture — BasmaSoft Engineering')}</span>
+            <span>{t('استوديو الأكواد والمعمارية الحية — BasmaSoft', 'Live Code & Architecture Studio — BasmaSoft')}</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
             {t(
@@ -269,42 +481,56 @@ export function EngineeringArchitectureLive() {
         </div>
       </div>
 
-      {/* Main Split: Animated Circuit Topology + Live Code Blueprint */}
+      {/* Main Split: Animated 4-Stage Circuit Pipeline + Syntax-Colored Live Code IDE */}
       <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left/Start: 4-Layer Animated Data-Flow Pipeline */}
-        <div className="lg:col-span-7 relative">
+        <div className="lg:col-span-6 relative">
           <AnimatePresence mode="wait">
             <motion.div
               key={`layers-${current.id}`}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
               className="relative space-y-3"
             >
-              {/* Vertical animated conduit connecting all 4 engineering layers */}
+              {/* Vertical animated laser conduit */}
               <div
                 aria-hidden="true"
                 className="hidden sm:block absolute top-8 bottom-8 start-[29px] w-[2px] bg-[var(--border-hairline)] overflow-hidden"
               >
                 <motion.div
                   animate={{ y: ['-100%', '220%'] }}
-                  transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
+                  transition={{ duration: 2.0, repeat: Infinity, ease: 'linear' }}
                   className="w-full h-1/2 bg-gradient-to-b from-transparent via-[var(--accent)] to-transparent"
                 />
               </div>
 
               {current.layers.map((layer, idx) => {
                 const Icon = LAYER_ICONS[idx % LAYER_ICONS.length];
+                const reached = idx <= activeStage;
+                const currentPulse = idx === activeStage;
                 return (
                   <motion.div
                     key={layer.tech}
-                    initial={{ opacity: 0, x: lang === 'ar' ? 14 : -14 }}
+                    initial={{ opacity: 0, x: lang === 'ar' ? 12 : -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: idx * 0.06 }}
-                    className="relative flex items-start gap-4 p-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/75 hover:border-[var(--brand)]/60 transition-colors"
+                    transition={{ duration: 0.28, delay: idx * 0.05 }}
+                    className={`relative flex items-start gap-4 p-4 rounded-2xl border transition-all ${
+                      currentPulse
+                        ? 'border-[var(--brand)] bg-[var(--brand-soft)] shadow-md shadow-[var(--brand)]/15'
+                        : reached
+                          ? 'border-[var(--brand)]/40 bg-[var(--bg-canvas)]/80'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 opacity-80'
+                    }`}
                   >
-                    <div className="relative z-10 w-11 h-11 rounded-xl bg-gradient-to-br from-[var(--brand-soft)] to-[var(--accent-soft)] border border-[var(--brand)]/30 text-[var(--brand)] flex items-center justify-center shrink-0">
+                    <div
+                      className={`relative z-10 w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 transition-colors ${
+                        reached
+                          ? 'bg-gradient-to-br from-[var(--brand)] to-[var(--accent)] border-transparent text-white shadow-md shadow-[var(--brand)]/30'
+                          : 'bg-[var(--bg-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)]'
+                      }`}
+                    >
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
@@ -330,55 +556,63 @@ export function EngineeringArchitectureLive() {
           </AnimatePresence>
         </div>
 
-        {/* Right/End: Precision Engineering Code Blueprint Panel */}
-        <div className="lg:col-span-5 flex flex-col">
-          <div className="flex-1 rounded-2xl border border-slate-800 bg-[#070D1C] text-slate-100 overflow-hidden shadow-xl flex flex-col">
-            {/* IDE Title Bar */}
+        {/* Right/End: Multi-Color Syntax IDE + Interactive Execution Console */}
+        <div className="lg:col-span-6 flex flex-col">
+          <div className="flex-1 rounded-2xl border border-slate-800 bg-[#060C1B] text-slate-100 overflow-hidden shadow-2xl flex flex-col">
+            {/* IDE Title Bar with Run Simulation Button */}
             <div
               dir="ltr"
               className="px-4 py-3 border-b border-slate-800 bg-[#0B142B] flex items-center justify-between gap-3"
             >
-              <div className="flex items-center gap-1.5" aria-hidden="true">
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-600" />
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                </div>
+                <span className="font-mono-tabular text-xs font-medium text-sky-300 truncate">
+                  {current.fileName}
+                </span>
               </div>
-              <span className="font-mono-tabular text-xs text-sky-300 truncate">
-                {current.fileName}
-              </span>
-              <span className="font-mono-tabular text-[10px] text-teal-400">TS</span>
+
+              <button
+                type="button"
+                onClick={() => setSimRunId((n) => n + 1)}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+              >
+                <Play className="w-3 h-3 fill-current" aria-hidden="true" />
+                <span>{t('تشغيل المحاكاة', 'Run Trace')}</span>
+              </button>
             </div>
 
-            {/* Animated Code Lines */}
+            {/* Syntax-Highlighted Code Body */}
             <div dir="ltr" className="p-5 font-mono-tabular text-xs sm:text-[12.5px] leading-6 overflow-x-auto flex-1">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={`code-${current.id}`}
+                  key={`code-${current.id}-${simRunId}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.18 }}
                   className="space-y-0.5"
                 >
-                  {current.codeLines.map((line, idx) => (
+                  {current.codeLines.map((tokens, idx) => (
                     <motion.div
                       key={`${current.id}-${idx}`}
-                      initial={{ opacity: 0, x: -8 }}
+                      initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.22, delay: idx * 0.035 }}
+                      transition={{ duration: 0.22, delay: idx * 0.04 }}
                       className="flex items-start gap-3"
                     >
                       <span className="w-5 text-end text-slate-600 select-none shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <code className="text-slate-200 whitespace-pre">
-                        {line.includes('export ') || line.includes('return ') || line.includes('await ') ? (
-                          <span className="text-sky-300">{line}</span>
-                        ) : line.includes('router.') ? (
-                          <span className="text-teal-300">{line}</span>
-                        ) : (
-                          line
-                        )}
+                      <code className="whitespace-pre">
+                        {tokens.map((tok, tIdx) => (
+                          <span key={tIdx} className={tokenClass(tok.kind)}>
+                            {tok.text}
+                          </span>
+                        ))}
                       </code>
                     </motion.div>
                   ))}
@@ -386,12 +620,38 @@ export function EngineeringArchitectureLive() {
               </AnimatePresence>
             </div>
 
-            {/* Bottom Blueprint Footer */}
-            <div className="px-4 py-3 border-t border-slate-800 bg-[#0B142B] flex items-center justify-between gap-2 text-[11px] text-slate-400">
-              <span>{t('معمارية نظيفة · أمان خادم · قابلية توسع', 'Clean Architecture · Server Security · Scalable')}</span>
-              <span dir="ltr" className="font-mono-tabular text-teal-400">
-                TypeScript + SQL
-              </span>
+            {/* Live Execution Trace Console */}
+            <div className="border-t border-slate-800 bg-[#081022] px-4 py-3.5 space-y-2">
+              <div className="flex items-center justify-between text-[10.5px] font-mono-tabular text-slate-400">
+                <span>{t('مسار التنفيذ البرمجي', 'EXECUTION PIPELINE TRACE')}</span>
+                <span className="text-teal-400">
+                  {activeStage + 1} / {traces.length}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {traces.map((stepLabel, idx) => {
+                  const done = idx <= activeStage;
+                  return (
+                    <motion.div
+                      key={`${current.id}-trace-${idx}`}
+                      initial={{ opacity: 0.35 }}
+                      animate={{ opacity: done ? 1 : 0.35 }}
+                      transition={{ duration: 0.25 }}
+                      className="flex items-center gap-2 text-[11.5px]"
+                    >
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          done ? 'text-teal-400' : 'text-slate-600'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className={done ? 'text-slate-200' : 'text-slate-500'}>
+                        {stepLabel}
+                      </span>
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
