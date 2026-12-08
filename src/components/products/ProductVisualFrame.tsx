@@ -16,9 +16,9 @@ export function ProductVisualFrame({
   const cleanHost = domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   return (
-    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 backdrop-blur-sm overflow-hidden shadow-inner">
+    <div className="rounded-xl border border-[var(--glass-border)] bg-white/60 dark:bg-[var(--bg-canvas)]/80 backdrop-blur-md overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-inner">
       {/* Window Chrome */}
-      <div className="px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 flex items-center justify-between gap-2">
+      <div className="px-3.5 py-2 border-b border-[var(--glass-border)] bg-blue-50/70 dark:bg-[var(--bg-elevated)]/80 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="w-2 h-2 rounded-full bg-[var(--border-hairline)]" />
           <span className="w-2 h-2 rounded-full bg-[var(--border-hairline)]" />
@@ -45,7 +45,7 @@ export function ProductVisualFrame({
                 key={card.code}
                 animate={{ y: [0, -3, 0] }}
                 transition={{ duration: 3.4, delay: i * 0.45, repeat: Infinity, ease: 'easeInOut' }}
-                className="p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] space-y-2"
+                className="p-3 rounded-lg border border-[var(--glass-border)] bg-white/88 dark:bg-[var(--bg-surface)] shadow-xs space-y-2"
               >
                 <div className="flex items-center justify-between">
                   <span dir="ltr" className="font-mono-tabular text-[10px] font-semibold text-[var(--brand)]">
@@ -69,7 +69,7 @@ export function ProductVisualFrame({
           </div>
         ) : demoType === 'mister-smart' ? (
           <div className="grid grid-cols-12 gap-2.5 items-stretch">
-            <div className="col-span-7 p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] space-y-2">
+            <div className="col-span-7 p-3 rounded-lg border border-[var(--glass-border)] bg-white/88 dark:bg-[var(--bg-surface)] shadow-xs space-y-2">
               <div className="text-[10px] font-semibold text-[var(--brand)]">
                 {t('نقطة البيع والكاشير — POS', 'Cashier & POS Workspace')}
               </div>
@@ -87,7 +87,7 @@ export function ProductVisualFrame({
                 ))}
               </div>
             </div>
-            <div className="col-span-5 p-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex flex-col justify-between">
+            <div className="col-span-5 p-3 rounded-lg border border-[var(--glass-border)] bg-white/88 dark:bg-[var(--bg-surface)] shadow-xs flex flex-col justify-between">
               <div className="text-[10px] font-semibold text-[var(--accent)]">
                 {t('المؤشر المحاسبي', 'Ledger Flow')}
               </div>

@@ -61,20 +61,20 @@ export function HeroCodeTicker() {
   return (
     <div
       dir="ltr"
-      className="rounded-xl border border-[var(--glass-border)] bg-[#080F20]/92 dark:bg-[#070D1D]/95 text-slate-100 px-4 py-3 shadow-lg shadow-slate-900/15 dark:shadow-black/50 backdrop-blur-md flex items-center gap-3 max-w-xl"
+      className="rounded-xl border border-blue-200/85 dark:border-slate-700/80 bg-white/75 dark:bg-[#070D1D]/92 text-slate-900 dark:text-slate-100 px-4 py-3 shadow-[0_12px_32px_-12px_rgba(29,78,216,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-black/50 backdrop-blur-xl flex items-center gap-3 max-w-xl"
     >
-      <div className="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-400 flex items-center justify-center shrink-0">
+      <div className="w-7 h-7 rounded-lg bg-blue-600/10 dark:bg-sky-500/15 border border-blue-300/65 dark:border-sky-400/30 text-blue-700 dark:text-sky-400 flex items-center justify-center shrink-0">
         <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
       </div>
       <div className="min-w-0 flex-1 font-mono-tabular text-xs sm:text-[13px] truncate">
-        <span className="text-teal-400 me-2 select-none">$</span>
-        <span className="text-sky-100">{visibleText}</span>
+        <span className="text-teal-700 dark:text-teal-400 font-bold me-2 select-none">$</span>
+        <span className="text-slate-900 dark:text-sky-100 font-medium">{visibleText}</span>
         <span
           aria-hidden="true"
-          className="inline-block w-2 h-3.5 align-middle ms-0.5 bg-teal-400 animate-pulse"
+          className="inline-block w-2 h-3.5 align-middle ms-0.5 bg-blue-600 dark:bg-teal-400 animate-pulse"
         />
       </div>
-      <span className="font-mono-tabular text-[10px] font-bold tracking-wider text-teal-300 border-s border-slate-700 ps-3 shrink-0">
+      <span className="font-mono-tabular text-[10px] font-bold tracking-wider text-blue-700 dark:text-teal-300 border-s border-blue-200 dark:border-slate-700 ps-3 shrink-0">
         {current.tag}
       </span>
     </div>

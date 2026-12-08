@@ -313,11 +313,11 @@ export function GlobalEngineeringCanvas() {
         p.colorType === 0
           ? isDark
             ? 'rgba(59, 130, 246, 0.38)'
-            : 'rgba(29, 78, 216, 0.28)'
+            : 'rgba(29, 78, 216, 0.44)'
           : isDark
             ? 'rgba(45, 212, 191, 0.36)'
-            : 'rgba(13, 148, 136, 0.26)';
-      ctx.lineWidth = 1.25;
+            : 'rgba(13, 148, 136, 0.42)';
+      ctx.lineWidth = isDark ? 1.25 : 1.45;
 
       for (const [i, j] of edges) {
         const [x1, y1] = projected[i];
@@ -333,13 +333,13 @@ export function GlobalEngineeringCanvas() {
         p.colorType === 0
           ? isDark
             ? 'rgba(96, 165, 250, 0.78)'
-            : 'rgba(29, 78, 216, 0.58)'
+            : 'rgba(29, 78, 216, 0.76)'
           : isDark
             ? 'rgba(45, 212, 191, 0.78)'
-            : 'rgba(13, 148, 136, 0.58)';
+            : 'rgba(13, 148, 136, 0.76)';
       for (const [px, py] of projected) {
         ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.4, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
@@ -351,7 +351,7 @@ export function GlobalEngineeringCanvas() {
 
       ctx.save();
       ctx.lineWidth = 1;
-      ctx.strokeStyle = isDark ? 'rgba(59, 130, 246, 0.085)' : 'rgba(29, 78, 216, 0.065)';
+      ctx.strokeStyle = isDark ? 'rgba(59, 130, 246, 0.085)' : 'rgba(37, 99, 235, 0.11)';
 
       for (let x = 0; x <= width; x += gridSpacing) {
         ctx.beginPath();
@@ -378,9 +378,9 @@ export function GlobalEngineeringCanvas() {
               const strength = 1 - dist / 185;
               ctx.fillStyle = isDark
                 ? `rgba(45, 212, 191, ${(strength * 0.65).toFixed(3)})`
-                : `rgba(29, 78, 216, ${(strength * 0.45).toFixed(3)})`;
+                : `rgba(29, 78, 216, ${(strength * 0.65).toFixed(3)})`;
               ctx.beginPath();
-              ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+              ctx.arc(x, y, 2.4, 0, Math.PI * 2);
               ctx.fill();
             }
           }
@@ -399,24 +399,34 @@ export function GlobalEngineeringCanvas() {
       smoothScrollY += (scrollY - smoothScrollY) * 0.08;
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Multi-Orb Luminous Mesh Background
+      // 1. Multi-Orb Luminous Mesh Background (rich sapphire/aqua prism in Light Mode, electric nebula in Dark Mode)
       const orb1X = width * (0.18 + Math.sin(tick * 0.0045) * 0.12);
       const orb1Y = height * (0.22 + Math.cos(tick * 0.0038) * 0.1);
-      const grad1 = ctx.createRadialGradient(orb1X, orb1Y, 0, orb1X, orb1Y, Math.max(width, height) * 0.52);
-      grad1.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.25)' : 'rgba(29, 78, 216, 0.14)');
-      grad1.addColorStop(0.5, isDark ? 'rgba(79, 70, 229, 0.09)' : 'rgba(79, 70, 229, 0.05)');
+      const grad1 = ctx.createRadialGradient(orb1X, orb1Y, 0, orb1X, orb1Y, Math.max(width, height) * 0.54);
+      grad1.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.25)' : 'rgba(59, 130, 246, 0.28)');
+      grad1.addColorStop(0.5, isDark ? 'rgba(79, 70, 229, 0.09)' : 'rgba(99, 102, 241, 0.14)');
       grad1.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = grad1;
       ctx.fillRect(0, 0, width, height);
 
       const orb2X = width * (0.82 + Math.cos(tick * 0.0035) * 0.11);
       const orb2Y = height * (0.68 + Math.sin(tick * 0.0048) * 0.12);
-      const grad2 = ctx.createRadialGradient(orb2X, orb2Y, 0, orb2X, orb2Y, Math.max(width, height) * 0.48);
-      grad2.addColorStop(0, isDark ? 'rgba(45, 212, 191, 0.20)' : 'rgba(13, 148, 136, 0.13)');
-      grad2.addColorStop(0.5, isDark ? 'rgba(6, 182, 212, 0.08)' : 'rgba(14, 165, 233, 0.05)');
+      const grad2 = ctx.createRadialGradient(orb2X, orb2Y, 0, orb2X, orb2Y, Math.max(width, height) * 0.5);
+      grad2.addColorStop(0, isDark ? 'rgba(45, 212, 191, 0.20)' : 'rgba(20, 184, 166, 0.24)');
+      grad2.addColorStop(0.5, isDark ? 'rgba(6, 182, 212, 0.08)' : 'rgba(56, 189, 248, 0.13)');
       grad2.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = grad2;
       ctx.fillRect(0, 0, width, height);
+
+      if (!isDark) {
+        const orb3X = width * (0.52 + Math.sin(tick * 0.003 + 1.4) * 0.18);
+        const orb3Y = height * (0.48 + Math.cos(tick * 0.0028) * 0.14);
+        const grad3 = ctx.createRadialGradient(orb3X, orb3Y, 0, orb3X, orb3Y, width * 0.44);
+        grad3.addColorStop(0, 'rgba(129, 140, 248, 0.17)');
+        grad3.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad3;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       // 2. Scroll-linked Architectural Grid
       drawPerspectiveGrid(smoothScrollY);
@@ -433,14 +443,14 @@ export function GlobalEngineeringCanvas() {
           }
         }
         const nearCursor = pointer.active && Math.hypot(drop.x - pointer.x, drop.y - pointer.y) < 175;
-        const alpha = nearCursor ? Math.min(drop.alpha * 2.4, 0.78) : drop.alpha;
+        const alpha = nearCursor ? Math.min(drop.alpha * 2.5, 0.85) : drop.alpha;
         ctx.fillStyle = nearCursor
           ? isDark
             ? `rgba(45, 212, 191, ${alpha.toFixed(3)})`
             : `rgba(29, 78, 216, ${alpha.toFixed(3)})`
           : isDark
             ? `rgba(148, 163, 184, ${alpha.toFixed(3)})`
-            : `rgba(30, 64, 175, ${(alpha * 0.85).toFixed(3)})`;
+            : `rgba(29, 78, 216, ${(alpha * 1.15).toFixed(3)})`;
         ctx.fillText(drop.token, drop.x, drop.y);
       }
       ctx.restore();
@@ -453,8 +463,8 @@ export function GlobalEngineeringCanvas() {
       // 5. Pointer Interactive Aura
       if (pointer.active && !prefersReducedMotion) {
         const pGrad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 280);
-        pGrad.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.19)' : 'rgba(29, 78, 216, 0.11)');
-        pGrad.addColorStop(0.5, isDark ? 'rgba(45, 212, 191, 0.08)' : 'rgba(13, 148, 136, 0.05)');
+        pGrad.addColorStop(0, isDark ? 'rgba(59, 130, 246, 0.19)' : 'rgba(37, 99, 235, 0.20)');
+        pGrad.addColorStop(0.5, isDark ? 'rgba(45, 212, 191, 0.08)' : 'rgba(13, 148, 136, 0.10)');
         pGrad.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = pGrad;
         ctx.fillRect(0, 0, width, height);
@@ -469,8 +479,8 @@ export function GlobalEngineeringCanvas() {
         ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
         ctx.strokeStyle = isDark
           ? `rgba(45, 212, 191, ${r.alpha.toFixed(3)})`
-          : `rgba(29, 78, 216, ${r.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.6;
+          : `rgba(29, 78, 216, ${(r.alpha * 1.15).toFixed(3)})`;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
         return true;
       });
@@ -513,8 +523,8 @@ export function GlobalEngineeringCanvas() {
               (Math.hypot(a.x - pointer.x, a.y - pointer.y) < 195 ||
                 Math.hypot(b.x - pointer.x, b.y - pointer.y) < 195);
 
-            const baseAlpha = (1 - dist / maxDist) * (isDark ? 0.38 : 0.25);
-            const alpha = nearCursor ? Math.min(baseAlpha * 1.8, 0.78) : baseAlpha;
+            const baseAlpha = (1 - dist / maxDist) * (isDark ? 0.38 : 0.38);
+            const alpha = nearCursor ? Math.min(baseAlpha * 1.8, 0.82) : baseAlpha;
 
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -522,11 +532,11 @@ export function GlobalEngineeringCanvas() {
             ctx.strokeStyle = nearCursor
               ? isDark
                 ? `rgba(45, 212, 191, ${alpha.toFixed(3)})`
-                : `rgba(29, 78, 216, ${alpha.toFixed(3)})`
+                : `rgba(13, 148, 136, ${alpha.toFixed(3)})`
               : isDark
                 ? `rgba(96, 165, 250, ${alpha.toFixed(3)})`
-                : `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = nearCursor ? 1.4 : 1;
+                : `rgba(29, 78, 216, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = nearCursor ? 1.5 : 1.1;
             ctx.stroke();
 
             if (activePairs.length < 55 && dist > 55) {
@@ -562,39 +572,39 @@ export function GlobalEngineeringCanvas() {
 
         const tailGrad = ctx.createLinearGradient(tx, ty, px, py);
         if (p.colorType === 0) {
-          tailGrad.addColorStop(0, 'rgba(45, 212, 191, 0)');
-          tailGrad.addColorStop(1, isDark ? 'rgba(45, 212, 191, 0.95)' : 'rgba(13, 148, 136, 0.9)');
+          tailGrad.addColorStop(0, 'rgba(13, 148, 136, 0)');
+          tailGrad.addColorStop(1, isDark ? 'rgba(45, 212, 191, 0.95)' : 'rgba(13, 148, 136, 0.95)');
         } else {
-          tailGrad.addColorStop(0, 'rgba(59, 130, 246, 0)');
-          tailGrad.addColorStop(1, isDark ? 'rgba(96, 165, 250, 0.95)' : 'rgba(29, 78, 216, 0.9)');
+          tailGrad.addColorStop(0, 'rgba(29, 78, 216, 0)');
+          tailGrad.addColorStop(1, isDark ? 'rgba(96, 165, 250, 0.95)' : 'rgba(29, 78, 216, 0.95)');
         }
         ctx.beginPath();
         ctx.moveTo(tx, ty);
         ctx.lineTo(px, py);
         ctx.strokeStyle = tailGrad;
-        ctx.lineWidth = 2.2;
+        ctx.lineWidth = 2.4;
         ctx.stroke();
 
-        const halo = ctx.createRadialGradient(px, py, 0, px, py, 10);
+        const halo = ctx.createRadialGradient(px, py, 0, px, py, 11);
         halo.addColorStop(
           0,
           p.colorType === 0
             ? isDark
               ? 'rgba(45, 212, 191, 0.95)'
-              : 'rgba(13, 148, 136, 0.85)'
+              : 'rgba(13, 148, 136, 0.90)'
             : isDark
               ? 'rgba(96, 165, 250, 0.95)'
-              : 'rgba(29, 78, 216, 0.85)'
+              : 'rgba(29, 78, 216, 0.90)'
         );
         halo.addColorStop(1, 'rgba(0,0,0,0)');
         ctx.fillStyle = halo;
         ctx.beginPath();
-        ctx.arc(px, py, 10, 0, Math.PI * 2);
+        ctx.arc(px, py, 11, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = isDark ? '#FFFFFF' : '#0F172A';
+        ctx.fillStyle = isDark ? '#FFFFFF' : '#FFFFFF';
         ctx.beginPath();
-        ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
         ctx.fill();
         return true;
       });
@@ -606,19 +616,19 @@ export function GlobalEngineeringCanvas() {
         ctx.beginPath();
         ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
         if (n.hueType === 0) {
-          ctx.fillStyle = isDark ? 'rgba(45, 212, 191, 0.86)' : 'rgba(13, 148, 136, 0.7)';
+          ctx.fillStyle = isDark ? 'rgba(45, 212, 191, 0.86)' : 'rgba(13, 148, 136, 0.84)';
         } else if (n.hueType === 1) {
-          ctx.fillStyle = isDark ? 'rgba(96, 165, 250, 0.84)' : 'rgba(29, 78, 216, 0.66)';
+          ctx.fillStyle = isDark ? 'rgba(96, 165, 250, 0.84)' : 'rgba(29, 78, 216, 0.82)';
         } else {
-          ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.8)' : 'rgba(79, 70, 229, 0.62)';
+          ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.8)' : 'rgba(79, 70, 229, 0.78)';
         }
         ctx.fill();
 
         if (n.radius > 2.6 || nearPointer) {
           ctx.beginPath();
           ctx.arc(n.x, n.y, r + 4, 0, Math.PI * 2);
-          ctx.strokeStyle = isDark ? 'rgba(96, 165, 250, 0.28)' : 'rgba(29, 78, 216, 0.22)';
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = isDark ? 'rgba(96, 165, 250, 0.28)' : 'rgba(29, 78, 216, 0.32)';
+          ctx.lineWidth = 1.1;
           ctx.stroke();
         }
       }

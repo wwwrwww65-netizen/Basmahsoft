@@ -2,38 +2,40 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #ECF1F9;
+  /* Luminous Architectural Porcelain & Sapphire Crystal Light Theme */
+  --bg-canvas: #E4ECFA;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #E3EAF6;
-  --glass-surface: rgba(255, 255, 255, 0.88);
-  --glass-strong: rgba(255, 255, 255, 0.94);
-  --glass-border: rgba(15, 23, 42, 0.14);
-  --glass-border-strong: rgba(29, 78, 216, 0.24);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --glass-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
-  --glass-shadow-lg: 0 24px 56px -16px rgba(15, 23, 42, 0.16), 0 4px 14px -4px rgba(29, 78, 216, 0.08);
-  --text-primary: #0A1120;
-  --text-secondary: #475569;
-  --border-hairline: rgba(15, 23, 42, 0.13);
+  --bg-elevated: #EDF3FD;
+  --glass-surface: rgba(255, 255, 255, 0.70);
+  --glass-strong: rgba(255, 255, 255, 0.80);
+  --glass-border: rgba(37, 99, 235, 0.18);
+  --glass-border-strong: rgba(29, 78, 216, 0.28);
+  --glass-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 0 rgba(37, 99, 235, 0.06);
+  --glass-shadow: 0 14px 36px -12px rgba(29, 78, 216, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --glass-shadow-lg: 0 24px 56px -14px rgba(29, 78, 216, 0.19), 0 6px 18px -6px rgba(15, 23, 42, 0.08);
+  --text-primary: #0A1328;
+  --text-secondary: #3E4E68;
+  --border-hairline: rgba(30, 58, 138, 0.14);
   --brand: #1D4ED8;
   --brand-hover: #1E40AF;
-  --brand-soft: rgba(29, 78, 216, 0.11);
+  --brand-soft: rgba(29, 78, 216, 0.10);
   --accent: #0D9488;
   --accent-soft: rgba(13, 148, 136, 0.12);
   --indigo: #4F46E5;
-  --spotlight-color: rgba(29, 78, 216, 0.12);
-  --border-glow: rgba(29, 78, 216, 0.55);
+  --spotlight-color: rgba(37, 99, 235, 0.14);
+  --border-glow: rgba(37, 99, 235, 0.65);
 }
 
 .dark {
+  /* Deep Midnight Obsidian & Electric Cobalt/Teal Dark Theme */
   --bg-canvas: #040814;
   --bg-surface: #0E172C;
   --bg-elevated: #17233E;
-  --glass-surface: rgba(14, 23, 44, 0.84);
-  --glass-strong: rgba(16, 26, 50, 0.92);
+  --glass-surface: rgba(14, 23, 44, 0.80);
+  --glass-strong: rgba(16, 26, 50, 0.89);
   --glass-border: rgba(148, 163, 184, 0.22);
   --glass-border-strong: rgba(96, 165, 250, 0.30);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --glass-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
   --glass-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(59, 130, 246, 0.08);
   --glass-shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.85), 0 0 28px -10px rgba(59, 130, 246, 0.22);
   --text-primary: #F8FAFC;
@@ -97,29 +99,29 @@
   letter-spacing: 0.005em;
 }
 
-/* Sculpted high-contrast frosted containers for crisp separation in Light & Dark modes */
+/* True high-saturation frosted crystal glass in Light Mode & obsidian glass in Dark Mode */
 .glass-panel {
   background-color: var(--glass-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
   border-color: var(--glass-border);
   box-shadow: var(--glass-inset), var(--glass-shadow);
 }
 
 .glass-panel-strong {
   background-color: var(--glass-strong);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
   border-color: var(--glass-border-strong);
   box-shadow: var(--glass-inset), var(--glass-shadow-lg);
 }
 
-/* Subtle architectural grid overlay for engineering panels */
+/* Subtle architectural blueprint grid overlay for engineering panels */
 .bg-arch-grid {
   background-size: 32px 32px;
   background-image:
-    linear-gradient(to right, rgba(29, 78, 216, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(29, 78, 216, 0.065) 1px, transparent 1px);
+    linear-gradient(to right, rgba(29, 78, 216, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.085) 1px, transparent 1px);
 }
 
 .dark .bg-arch-grid {
@@ -161,7 +163,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.32),
     transparent
   );
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);

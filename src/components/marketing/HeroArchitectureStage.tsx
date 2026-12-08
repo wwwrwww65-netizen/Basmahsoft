@@ -158,8 +158,8 @@ export function HeroArchitectureStage() {
         }}
         className={`relative w-full px-3.5 py-3 rounded-2xl border text-start transition-all cursor-pointer ${
           isSelected
-            ? 'bg-[var(--bg-surface)] border-[var(--brand)] shadow-[0_10px_28px_-10px_rgba(29,78,216,0.45)]'
-            : 'bg-[var(--bg-canvas)]/92 border-[var(--glass-border)] hover:border-[var(--brand)]/60 hover:bg-[var(--bg-surface)]'
+            ? 'bg-white/95 dark:bg-[var(--bg-surface)] border-[var(--brand)] shadow-[0_12px_30px_-10px_rgba(29,78,216,0.34)] dark:shadow-[0_10px_28px_-10px_rgba(29,78,216,0.45)]'
+            : 'bg-white/70 dark:bg-[var(--bg-canvas)]/92 backdrop-blur-md border-[var(--glass-border)] hover:border-[var(--brand)]/60 hover:bg-white/92 dark:hover:bg-[var(--bg-surface)]'
         }`}
       >
         {isSelected && (
@@ -224,7 +224,7 @@ export function HeroArchitectureStage() {
         <div
           role="tablist"
           aria-label={t('مجالات الحلول', 'Solution Domains')}
-          className="relative z-10 my-5 rounded-2xl p-4 sm:p-5 bg-arch-grid border border-[var(--glass-border)] bg-[var(--bg-canvas)]/55"
+          className="relative z-10 my-5 rounded-2xl p-4 sm:p-5 bg-arch-grid border border-[var(--glass-border)] bg-white/48 dark:bg-[var(--bg-canvas)]/55 backdrop-blur-sm"
         >
           {/* Animated SVG Neural Connection Layer behind all 3 rows */}
           <svg
@@ -307,7 +307,7 @@ export function HeroArchitectureStage() {
               initial={{ scale: 0.92 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 280, damping: 18 }}
-              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-[var(--brand)] bg-[var(--bg-surface)] shadow-[0_0_46px_-6px_rgba(59,130,246,0.52)] flex flex-col items-center justify-center text-center p-2"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-[var(--brand)] bg-white/95 dark:bg-[var(--bg-surface)] shadow-[0_0_46px_-6px_rgba(29,78,216,0.36)] dark:shadow-[0_0_46px_-6px_rgba(59,130,246,0.52)] flex flex-col items-center justify-center text-center p-2"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-[var(--brand)] mb-1">
                 <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
@@ -365,7 +365,7 @@ export function HeroArchitectureStage() {
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.2, delay: idx * 0.04 }}
-                  className="p-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--glass-border)]"
+                  className="p-2.5 rounded-xl bg-white/75 dark:bg-[var(--bg-canvas)] border border-[var(--glass-border)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-none"
                 >
                   <div className="font-mono-tabular text-[10px] font-bold text-[var(--accent)] mb-0.5">
                     0{idx + 1}
@@ -377,7 +377,7 @@ export function HeroArchitectureStage() {
               ))}
             </div>
 
-            <div className="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs flex items-center justify-between gap-3">
+            <div className="px-3.5 py-2.5 rounded-xl bg-blue-50/75 dark:bg-[var(--bg-elevated)] border border-[var(--glass-border)] text-xs flex items-center justify-between gap-3">
               <span className="truncate font-semibold text-[var(--text-primary)]">
                 {lang === 'ar' ? active.outputAr : active.outputEn}
               </span>

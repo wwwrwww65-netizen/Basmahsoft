@@ -401,11 +401,11 @@ const ARCH_TRACKS: ArchTrack[] = [
 const LAYER_ICONS = [Layers, ShieldCheck, Cpu, Database];
 
 const tokenClass = (kind?: CodeToken['kind']) => {
-  if (kind === 'kw') return 'text-violet-400';
-  if (kind === 'fn') return 'text-sky-300';
-  if (kind === 'str') return 'text-emerald-300';
-  if (kind === 'type') return 'text-amber-300';
-  return 'text-slate-200';
+  if (kind === 'kw') return 'text-indigo-700 dark:text-violet-400 font-medium';
+  if (kind === 'fn') return 'text-blue-700 dark:text-sky-300 font-medium';
+  if (kind === 'str') return 'text-teal-700 dark:text-emerald-300';
+  if (kind === 'type') return 'text-amber-700 dark:text-amber-300 font-medium';
+  return 'text-slate-800 dark:text-slate-200';
 };
 
 export function EngineeringArchitectureLive() {
@@ -452,7 +452,7 @@ export function EngineeringArchitectureLive() {
         <div
           role="tablist"
           aria-label={t('نماذج المعمارية البرمجية', 'Software Architecture Blueprints')}
-          className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-[var(--bg-canvas)]/80 border border-[var(--border-hairline)]"
+          className="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-white/65 dark:bg-[var(--bg-canvas)]/80 backdrop-blur-md border border-blue-200/75 dark:border-[var(--border-hairline)]"
         >
           {ARCH_TRACKS.map((track) => {
             const active = track.id === activeId;
@@ -518,10 +518,10 @@ export function EngineeringArchitectureLive() {
                     transition={{ duration: 0.28, delay: idx * 0.05 }}
                     className={`relative flex items-start gap-4 p-4 rounded-2xl border transition-all ${
                       currentPulse
-                        ? 'border-[var(--brand)] bg-[var(--brand-soft)] shadow-md shadow-[var(--brand)]/15'
+                        ? 'border-[var(--brand)] bg-white/92 dark:bg-[var(--brand-soft)] shadow-[0_12px_28px_-10px_rgba(29,78,216,0.22)] dark:shadow-md dark:shadow-[var(--brand)]/15'
                         : reached
-                          ? 'border-[var(--brand)]/40 bg-[var(--bg-canvas)]/80'
-                          : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 opacity-80'
+                          ? 'border-blue-300/65 dark:border-[var(--brand)]/40 bg-white/75 dark:bg-[var(--bg-canvas)]/80'
+                          : 'border-blue-200/55 dark:border-[var(--border-hairline)] bg-white/55 dark:bg-[var(--bg-canvas)]/60 opacity-85'
                     }`}
                   >
                     <div
@@ -558,19 +558,19 @@ export function EngineeringArchitectureLive() {
 
         {/* Right/End: Multi-Color Syntax IDE + Interactive Execution Console */}
         <div className="lg:col-span-6 flex flex-col">
-          <div className="flex-1 rounded-2xl border border-slate-800 bg-[#060C1B] text-slate-100 overflow-hidden shadow-2xl flex flex-col">
+          <div className="flex-1 rounded-2xl border border-blue-200/85 dark:border-slate-800 bg-white/82 dark:bg-[#060C1B] text-slate-800 dark:text-slate-100 backdrop-blur-xl overflow-hidden shadow-[0_18px_42px_-16px_rgba(29,78,216,0.18),inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-2xl flex flex-col">
             {/* IDE Title Bar with Run Simulation Button */}
             <div
               dir="ltr"
-              className="px-4 py-3 border-b border-slate-800 bg-[#0B142B] flex items-center justify-between gap-3"
+              className="px-4 py-3 border-b border-blue-200/75 dark:border-slate-800 bg-blue-50/75 dark:bg-[#0B142B] flex items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/85 dark:bg-emerald-400/80" />
                 </div>
-                <span className="font-mono-tabular text-xs font-medium text-sky-300 truncate">
+                <span className="font-mono-tabular text-xs font-semibold text-blue-700 dark:text-sky-300 truncate">
                   {current.fileName}
                 </span>
               </div>
@@ -578,7 +578,7 @@ export function EngineeringArchitectureLive() {
               <button
                 type="button"
                 onClick={() => setSimRunId((n) => n + 1)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-200 text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-600/12 hover:bg-blue-600/20 dark:bg-sky-500/20 dark:hover:bg-sky-500/30 border border-blue-300/80 dark:border-sky-400/30 text-blue-800 dark:text-sky-200 text-[11px] font-semibold transition-colors cursor-pointer shrink-0"
               >
                 <Play className="w-3 h-3 fill-current" aria-hidden="true" />
                 <span>{t('تشغيل المحاكاة', 'Run Trace')}</span>
@@ -604,7 +604,7 @@ export function EngineeringArchitectureLive() {
                       transition={{ duration: 0.22, delay: idx * 0.04 }}
                       className="flex items-start gap-3"
                     >
-                      <span className="w-5 text-end text-slate-600 select-none shrink-0">
+                      <span className="w-5 text-end text-slate-400 dark:text-slate-600 select-none shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <code className="whitespace-pre">
@@ -621,10 +621,10 @@ export function EngineeringArchitectureLive() {
             </div>
 
             {/* Live Execution Trace Console */}
-            <div className="border-t border-slate-800 bg-[#081022] px-4 py-3.5 space-y-2">
-              <div className="flex items-center justify-between text-[10.5px] font-mono-tabular text-slate-400">
+            <div className="border-t border-blue-200/75 dark:border-slate-800 bg-blue-50/55 dark:bg-[#081022] px-4 py-3.5 space-y-2">
+              <div className="flex items-center justify-between text-[10.5px] font-mono-tabular text-slate-600 dark:text-slate-400">
                 <span>{t('مسار التنفيذ البرمجي', 'EXECUTION PIPELINE TRACE')}</span>
-                <span className="text-teal-400">
+                <span className="text-teal-700 dark:text-teal-400 font-semibold">
                   {activeStage + 1} / {traces.length}
                 </span>
               </div>
@@ -635,17 +635,17 @@ export function EngineeringArchitectureLive() {
                     <motion.div
                       key={`${current.id}-trace-${idx}`}
                       initial={{ opacity: 0.35 }}
-                      animate={{ opacity: done ? 1 : 0.35 }}
+                      animate={{ opacity: done ? 1 : 0.4 }}
                       transition={{ duration: 0.25 }}
                       className="flex items-center gap-2 text-[11.5px]"
                     >
                       <CheckCircle2
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          done ? 'text-teal-400' : 'text-slate-600'
+                          done ? 'text-teal-600 dark:text-teal-400' : 'text-slate-400 dark:text-slate-600'
                         }`}
                         aria-hidden="true"
                       />
-                      <span className={done ? 'text-slate-200' : 'text-slate-500'}>
+                      <span className={done ? 'text-slate-800 dark:text-slate-200 font-medium' : 'text-slate-500'}>
                         {stepLabel}
                       </span>
                     </motion.div>

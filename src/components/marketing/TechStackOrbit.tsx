@@ -257,9 +257,9 @@ export function TechStackOrbit() {
               </p>
               <div
                 dir="ltr"
-                className="rounded-xl bg-[#070D1D] border border-slate-800 px-3.5 py-2.5 font-mono-tabular text-[11.5px] text-sky-300 overflow-x-auto text-start"
+                className="rounded-xl bg-white/82 dark:bg-[#070D1D] border border-blue-200/85 dark:border-slate-800 px-3.5 py-2.5 font-mono-tabular text-[11.5px] text-blue-900 dark:text-sky-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-none overflow-x-auto text-start"
               >
-                <span className="text-teal-400 me-2 select-none">&gt;</span>
+                <span className="text-teal-700 dark:text-teal-400 font-bold me-2 select-none">&gt;</span>
                 {selected.snippet}
               </div>
             </motion.div>
@@ -306,8 +306,8 @@ export function TechStackOrbit() {
                   onClick={() => setSelectedId(item.id)}
                   className={`relative p-4 rounded-2xl border text-start transition-all cursor-pointer overflow-hidden ${
                     active
-                      ? 'border-[var(--brand)] bg-[var(--brand-soft)] shadow-lg shadow-[var(--brand)]/20'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)]/75 hover:border-[var(--brand)]/55'
+                      ? 'border-[var(--brand)] bg-white/92 dark:bg-[var(--brand-soft)] shadow-[0_12px_28px_-10px_rgba(29,78,216,0.25)] dark:shadow-lg dark:shadow-[var(--brand)]/20'
+                      : 'border-blue-200/70 dark:border-[var(--border-hairline)] bg-white/65 dark:bg-[var(--bg-canvas)]/75 hover:bg-white/90 dark:hover:bg-[var(--bg-surface)] hover:border-[var(--brand)]/55'
                   }`}
                 >
                   {active && (

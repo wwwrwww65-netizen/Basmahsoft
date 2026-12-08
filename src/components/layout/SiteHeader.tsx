@@ -59,8 +59,8 @@ export function SiteHeader() {
       <header
         className={`sticky top-0 z-40 border-b transition-all duration-300 ${
           scrolled
-            ? 'glass-panel-strong shadow-[0_8px_30px_-14px_rgba(15,23,42,0.18)] dark:shadow-[0_10px_32px_-14px_rgba(0,0,0,0.65)]'
-            : 'bg-[var(--bg-canvas)]/45 backdrop-blur-md border-transparent'
+            ? 'glass-panel-strong shadow-[0_10px_32px_-12px_rgba(29,78,216,0.16)] dark:shadow-[0_10px_32px_-14px_rgba(0,0,0,0.65)]'
+            : 'bg-white/52 dark:bg-[var(--bg-canvas)]/48 backdrop-blur-lg border-blue-200/45 dark:border-transparent'
         }`}
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-8">
