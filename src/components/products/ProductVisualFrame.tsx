@@ -16,9 +16,9 @@ export function ProductVisualFrame({
   const cleanHost = domain.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
   return (
-    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
+    <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 backdrop-blur-sm overflow-hidden shadow-inner">
       {/* Window Chrome */}
-      <div className="px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)]/70 flex items-center justify-between gap-2">
+      <div className="px-3.5 py-2 border-b border-[var(--border-hairline)] bg-[var(--bg-elevated)]/80 flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5" aria-hidden="true">
           <span className="w-2 h-2 rounded-full bg-[var(--border-hairline)]" />
           <span className="w-2 h-2 rounded-full bg-[var(--border-hairline)]" />

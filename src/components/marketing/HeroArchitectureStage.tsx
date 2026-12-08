@@ -98,10 +98,9 @@ export function HeroArchitectureStage() {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 180, damping: 24 });
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-6, 6]), { stiffness: 180, damping: 24 });
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 170, damping: 22 });
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-7, 7]), { stiffness: 170, damping: 22 });
 
-  // Gentle auto-cycle across domains until user clicks manually
   useEffect(() => {
     if (userInteracted) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -112,7 +111,7 @@ export function HeroArchitectureStage() {
         const idx = TRACKS.findIndex((item) => item.id === prev);
         return TRACKS[(idx + 1) % TRACKS.length].id;
       });
-    }, 5200);
+    }, 4800);
     return () => window.clearInterval(interval);
   }, [userInteracted]);
 
@@ -132,76 +131,85 @@ export function HeroArchitectureStage() {
   const active = TRACKS.find((item) => item.id === activeId) || TRACKS[0];
   const ArrowIcon = lang === 'ar' ? ArrowLeft : ArrowRight;
 
-  // Orbital SVG beam paths connecting the 4 quadrant cards to center hub (200, 110)
   const paths: Record<TrackSpec['id'], string> = {
-    systems: 'M 72 44 Q 135 44 200 110',
-    mobile: 'M 328 44 Q 265 44 200 110',
-    web: 'M 72 176 Q 135 176 200 110',
-    products: 'M 328 176 Q 265 176 200 110',
+    systems: 'M 72 44 Q 135 44 200 112',
+    mobile: 'M 328 44 Q 265 44 200 112',
+    web: 'M 72 180 Q 135 180 200 112',
+    products: 'M 328 180 Q 265 180 200 112',
   };
 
   return (
-    <div style={{ perspective: '1200px' }} className="h-full">
+    <div style={{ perspective: '1300px' }} className="h-full">
       <motion.div
         ref={stageRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="relative rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between h-full shadow-[0_24px_60px_-24px_rgba(15,23,42,0.18)] dark:shadow-[0_28px_70px_-24px_rgba(0,0,0,0.65)] overflow-hidden"
+        className="relative rounded-3xl border glass-panel-strong p-5 sm:p-6 flex flex-col justify-between h-full shadow-[0_28px_70px_-24px_rgba(29,78,216,0.22)] dark:shadow-[0_32px_80px_-22px_rgba(0,0,0,0.82)] overflow-hidden"
       >
-        {/* Subtle luminous top sheen */}
+        {/* Top luminous gradient wash */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 inset-x-10 h-44 rounded-full bg-gradient-to-r from-[var(--brand)]/20 via-[var(--accent)]/15 to-[var(--brand)]/20 blur-3xl"
+          className="pointer-events-none absolute -top-24 inset-x-6 h-48 rounded-full bg-gradient-to-r from-[var(--brand)]/28 via-[var(--accent)]/22 to-[var(--indigo)]/28 blur-3xl"
         />
 
         {/* Top Bar inside Stage */}
         <div className="relative z-10 flex items-center justify-between gap-4 pb-3.5 border-b border-[var(--border-hairline)]">
-          <span className="text-xs font-semibold text-[var(--text-secondary)]">
-            {t('مختبر الهندسة التفاعلي — اختر وحدة لاستكشاف الترابط', 'Interactive Architecture Core — Select a node')}
-          </span>
-          <span className="font-mono-tabular text-xs font-semibold text-[var(--brand)]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rotate-45 bg-gradient-to-tr from-[var(--brand)] to-[var(--accent)] shrink-0" />
+            <span className="text-xs font-semibold text-[var(--text-secondary)] truncate">
+              {t('نواة الهندسة التفاعلية — اضغط أي وحدة لاستعراض الترابط', 'Interactive Architecture Core — Select a node')}
+            </span>
+          </div>
+          <span className="font-mono-tabular text-xs font-bold text-[var(--brand)] shrink-0">
             0{TRACKS.findIndex((x) => x.id === active.id) + 1} / 04
           </span>
         </div>
 
         {/* Central Orbital Hub & Connected Node Cards */}
-        <div className="relative z-10 my-5 min-h-[228px] flex items-center justify-center">
-          {/* Animated SVG Neural Connection Layer */}
+        <div className="relative z-10 my-5 min-h-[244px] flex items-center justify-center bg-arch-grid rounded-2xl p-3 border border-[var(--border-hairline)]/70">
+          {/* Animated SVG Neural Connection & Counter-Rotating Orbital Layer */}
           <svg
-            viewBox="0 0 400 220"
+            viewBox="0 0 400 224"
             className="absolute inset-0 w-full h-full pointer-events-none"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
             <defs>
-              <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <linearGradient id="beamGradCore" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="var(--brand)" />
+                <stop offset="50%" stopColor="var(--indigo)" />
                 <stop offset="100%" stopColor="var(--accent)" />
               </linearGradient>
             </defs>
 
-            {/* Concentric orbital rings around center hub */}
-            <circle
-              cx="200"
-              cy="110"
-              r="58"
-              fill="none"
-              stroke="var(--border-hairline)"
-              strokeWidth="1"
-              strokeDasharray="4 4"
-            />
-            <circle
-              cx="200"
-              cy="110"
-              r="86"
-              fill="none"
-              stroke="var(--border-hairline)"
-              strokeOpacity="0.55"
-              strokeWidth="1"
-            />
+            {/* Counter-rotating precision orbital rings */}
+            <g className="animate-spin-slow" style={{ transformOrigin: '200px 112px' }}>
+              <circle
+                cx="200"
+                cy="112"
+                r="62"
+                fill="none"
+                stroke="var(--brand)"
+                strokeOpacity="0.42"
+                strokeWidth="1.2"
+                strokeDasharray="6 6"
+              />
+            </g>
+            <g className="animate-spin-reverse" style={{ transformOrigin: '200px 112px' }}>
+              <circle
+                cx="200"
+                cy="112"
+                r="92"
+                fill="none"
+                stroke="var(--accent)"
+                strokeOpacity="0.34"
+                strokeWidth="1"
+                strokeDasharray="10 12"
+              />
+            </g>
 
-            {/* Connecting paths with live traveling packets */}
+            {/* Connecting paths with dual traveling energy packets */}
             {TRACKS.map((track) => {
               const isSelected = track.id === active.id;
               const d = paths[track.id];
@@ -210,21 +218,26 @@ export function HeroArchitectureStage() {
                   <path
                     d={d}
                     fill="none"
-                    stroke={isSelected ? 'url(#beamGrad)' : 'var(--border-hairline)'}
-                    strokeWidth={isSelected ? 2.4 : 1.2}
+                    stroke={isSelected ? 'url(#beamGradCore)' : 'var(--border-hairline)'}
+                    strokeWidth={isSelected ? 2.8 : 1.3}
                     className={isSelected ? 'animate-dash-flow' : ''}
                   />
                   {isSelected && (
-                    <circle r="4" fill="var(--accent)">
-                      <animateMotion dur="1.7s" repeatCount="indefinite" path={d} />
-                    </circle>
+                    <>
+                      <circle r="4.5" fill="var(--accent)">
+                        <animateMotion dur="1.5s" repeatCount="indefinite" path={d} />
+                      </circle>
+                      <circle r="3.2" fill="var(--brand)">
+                        <animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite" path={d} />
+                      </circle>
+                    </>
                   )}
                 </g>
               );
             })}
           </svg>
 
-          {/* 4 Orbiting Interactive Node Cards (2x2 spatial layout around the central hub) */}
+          {/* 4 Orbiting Interactive Node Cards */}
           <div
             role="tablist"
             aria-label={t('مجالات الحلول', 'Solution Domains')}
@@ -239,16 +252,16 @@ export function HeroArchitectureStage() {
                   role="tab"
                   type="button"
                   aria-selected={isSelected}
-                  whileHover={{ scale: 1.03 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={() => {
                     setUserInteracted(true);
                     setActiveId(track.id);
                   }}
-                  className={`relative px-3.5 py-3 rounded-2xl border text-start transition-colors cursor-pointer ${
+                  className={`relative px-3.5 py-3 rounded-2xl border text-start transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[var(--bg-surface)] border-[var(--brand)] shadow-[0_10px_28px_-12px_rgba(29,78,216,0.45)]'
-                      : 'bg-[var(--bg-canvas)]/90 border-[var(--border-hairline)] hover:border-[var(--brand)]/50'
+                      ? 'glass-panel-strong border-[var(--brand)] shadow-[0_12px_32px_-10px_rgba(29,78,216,0.48)]'
+                      : 'glass-panel hover:border-[var(--brand)]/60'
                   }`}
                 >
                   {isSelected && (
@@ -262,7 +275,7 @@ export function HeroArchitectureStage() {
                     <div
                       className={`w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors ${
                         isSelected
-                          ? 'bg-[var(--brand)] text-white'
+                          ? 'bg-gradient-to-br from-[var(--brand)] to-[var(--accent)] text-white shadow-md shadow-[var(--brand)]/35'
                           : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
                       }`}
                     >
@@ -282,24 +295,24 @@ export function HeroArchitectureStage() {
             })}
           </div>
 
-          {/* Central BasmaSoft Core Hub */}
+          {/* Central Luminous BasmaSoft Core Hub */}
           <motion.div
             key={`hub-${active.id}`}
-            initial={{ scale: 0.92 }}
+            initial={{ scale: 0.9 }}
             animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 20 }}
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-[var(--brand)]/40 bg-[var(--bg-surface)] shadow-[0_0_45px_-8px_rgba(59,130,246,0.45)] flex flex-col items-center justify-center text-center p-2"
+            transition={{ type: 'spring', stiffness: 280, damping: 18 }}
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full border-2 border-[var(--brand)]/55 glass-panel-strong shadow-[0_0_52px_-6px_rgba(59,130,246,0.55)] flex flex-col items-center justify-center text-center p-2"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-[var(--brand)] mb-1">
               <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
-              <rect x="13" y="2" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.3" />
-              <rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.6" />
+              <rect x="13" y="2" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.34" />
+              <rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.65" />
               <rect x="13" y="13" width="9" height="9" rx="2" stroke="currentColor" strokeWidth="2" />
             </svg>
             <span dir="ltr" className="text-[11px] font-bold tracking-tight text-[var(--text-primary)]">
               BasmaSoft
             </span>
-            <span className="text-[10px] text-[var(--brand)] font-medium">
+            <span className="text-[10px] text-[var(--accent)] font-semibold">
               {t('النواة التقنية', 'Core Engine')}
             </span>
           </motion.div>
@@ -312,7 +325,7 @@ export function HeroArchitectureStage() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 space-y-3.5 pt-4 border-t border-[var(--border-hairline)]"
           >
             <div className="flex items-start justify-between gap-4">
@@ -337,12 +350,12 @@ export function HeroArchitectureStage() {
               {(lang === 'ar' ? active.modulesAr : active.modulesEn).map((mod, idx) => (
                 <motion.div
                   key={mod}
-                  initial={{ opacity: 0, scale: 0.96 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.22, delay: idx * 0.05 }}
-                  className="p-2.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)]"
+                  className="p-2.5 rounded-xl bg-[var(--bg-canvas)]/85 border border-[var(--border-hairline)]"
                 >
-                  <div className="font-mono-tabular text-[10px] text-[var(--accent)] mb-0.5">
+                  <div className="font-mono-tabular text-[10px] font-bold text-[var(--accent)] mb-0.5">
                     0{idx + 1}
                   </div>
                   <div className="text-[11px] font-semibold text-[var(--text-primary)] leading-snug">
@@ -352,11 +365,11 @@ export function HeroArchitectureStage() {
               ))}
             </div>
 
-            <div className="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)]/80 text-xs text-[var(--text-secondary)] flex items-center justify-between gap-3">
+            <div className="px-3.5 py-2.5 rounded-xl bg-[var(--bg-elevated)]/85 text-xs text-[var(--text-secondary)] flex items-center justify-between gap-3">
               <span className="truncate font-medium text-[var(--text-primary)]">
                 {lang === 'ar' ? active.outputAr : active.outputEn}
               </span>
-              <span className="font-mono-tabular text-[11px] text-[var(--brand)] shrink-0">
+              <span className="font-mono-tabular text-[11px] font-semibold text-[var(--brand)] shrink-0">
                 {t('جاهز للتوسع', 'Scalable')}
               </span>
             </div>

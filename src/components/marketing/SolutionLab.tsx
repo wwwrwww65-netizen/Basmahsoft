@@ -358,7 +358,7 @@ export function SolutionLab({
 
   if (referenceCode) {
     return (
-      <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-8 text-center max-w-2xl mx-auto space-y-5">
+      <div className="rounded-3xl border glass-panel-strong p-8 text-center max-w-2xl mx-auto space-y-5 shadow-xl">
         <div className="w-12 h-12 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] inline-flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
@@ -397,7 +397,7 @@ export function SolutionLab({
   }
 
   return (
-    <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] overflow-hidden">
+    <div className="rounded-3xl border glass-panel-strong overflow-hidden shadow-[0_24px_64px_-22px_rgba(15,23,42,0.16)] dark:shadow-[0_28px_72px_-22px_rgba(0,0,0,0.72)]">
       {/* Header & Progress */}
       <div className="p-6 sm:p-8 border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

@@ -93,8 +93,8 @@ export function JourneyTimeline() {
               onClick={() => setSelectedIndex(idx)}
               className={`relative p-4 rounded-xl border text-start transition-colors cursor-pointer overflow-hidden ${
                 active
-                  ? 'border-[var(--brand)] text-[var(--text-primary)] bg-[var(--bg-surface)]'
-                  : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)]'
+                  ? 'border-[var(--brand)] text-[var(--text-primary)] glass-panel-strong shadow-md shadow-[var(--brand)]/15'
+                  : 'glass-panel text-[var(--text-secondary)] hover:border-[var(--brand)]/50 hover:text-[var(--text-primary)]'
               }`}
             >
               {active && (
@@ -129,7 +129,7 @@ export function JourneyTimeline() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8"
+          className="rounded-2xl border glass-panel-strong p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8"
         >
           <div className="lg:col-span-7 space-y-3">
             <div className="text-xs font-medium text-[var(--brand)] font-mono-tabular">

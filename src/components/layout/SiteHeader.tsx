@@ -57,17 +57,17 @@ export function SiteHeader() {
       </a>
 
       <header
-        className={`sticky top-0 z-40 border-b transition-colors duration-200 ${
+        className={`sticky top-0 z-40 border-b transition-all duration-300 ${
           scrolled
-            ? 'bg-[var(--bg-surface)]/92 backdrop-blur-md border-[var(--border-hairline)]'
-            : 'bg-[var(--bg-canvas)]/85 backdrop-blur-sm border-transparent'
+            ? 'glass-panel-strong shadow-[0_8px_30px_-14px_rgba(15,23,42,0.18)] dark:shadow-[0_10px_32px_-14px_rgba(0,0,0,0.65)]'
+            : 'bg-[var(--bg-canvas)]/45 backdrop-blur-md border-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Clean single-line brand wordmark */}
           <Link
             to="/"
-            className="text-xl font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 flex items-center gap-2.5"
+            className="group text-xl font-bold tracking-tight text-[var(--text-primary)] whitespace-nowrap shrink-0 flex items-center gap-2.5"
             aria-label="BasmaSoft"
           >
             <svg
@@ -76,7 +76,7 @@ export function SiteHeader() {
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
-              className="shrink-0 text-[var(--brand)]"
+              className="shrink-0 text-[var(--brand)] transition-transform duration-300 group-hover:scale-110"
             >
               <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
               <rect x="13" y="2" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.28" />
@@ -96,7 +96,7 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `text-sm font-medium whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                  `relative text-sm font-medium whitespace-nowrap shrink-0 py-1.5 border-b-2 transition-colors ${
                     isActive
                       ? 'text-[var(--text-primary)] border-[var(--brand)]'
                       : 'text-[var(--text-secondary)] border-transparent hover:text-[var(--text-primary)]'
@@ -115,7 +115,7 @@ export function SiteHeader() {
                 type="button"
                 onClick={toggleLang}
                 aria-label={t('التبديل إلى الإنجليزية', 'Switch to Arabic')}
-                className="h-9 px-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 px-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]/80 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {lang === 'ar' ? 'EN' : 'عربي'}
               </button>
@@ -126,7 +126,7 @@ export function SiteHeader() {
               onClick={cyclePreference}
               title={themeLabel}
               aria-label={themeLabel}
-              className="h-9 w-9 inline-flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors shrink-0 cursor-pointer"
+              className="h-9 w-9 inline-flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]/80 transition-colors shrink-0 cursor-pointer"
             >
               {preference === 'system' ? (
                 <Monitor className="w-4 h-4" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function SiteHeader() {
 
             <Link
               to="/request-project"
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-lg bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)] transition-colors whitespace-nowrap shrink-0"
+              className="btn-shimmer hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold rounded-lg bg-[var(--brand)] text-white hover:bg-[var(--brand-hover)] shadow-md shadow-[var(--brand)]/25 transition-colors whitespace-nowrap shrink-0"
             >
               {t('اطلب مشروعك', 'Start Project')}
             </Link>

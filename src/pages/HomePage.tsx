@@ -6,13 +6,15 @@ import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { SeoHead } from '../components/SeoHead';
 import { HeroArchitectureStage } from '../components/marketing/HeroArchitectureStage';
+import { EngineeringArchitectureLive } from '../components/marketing/EngineeringArchitectureLive';
 import { JourneyTimeline } from '../components/marketing/JourneyTimeline';
 import { SolutionLab } from '../components/marketing/SolutionLab';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
-import { HeroKineticCanvas } from '../components/motion/HeroKineticCanvas';
 import {
   ArchitecturalMarquee,
+  GlowingSectionDivider,
   MagneticLink,
+  ParallaxFloat,
   SectionReveal,
   SpotlightCard,
 } from '../components/motion/KineticPrimitives';
@@ -64,39 +66,31 @@ export function HomePage() {
         description={lang === 'ar' ? config.seoDefaultDescAr : config.seoDefaultDescEn}
       />
 
-      {/* 1. Hero Section — Full-Presence Kinetic Canvas + 3D Orbital Architecture */}
-      <section className="relative overflow-hidden bg-arch-grid border-b border-[var(--border-hairline)] min-h-[min(86vh,780px)] flex items-center">
-        {/* Live Interactive Architectural Constellation & Data-Pulse Canvas */}
-        <HeroKineticCanvas />
-
-        {/* Subtle Edge Contrast Scrim for Crisp Typography in Light & Dark Mode */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--bg-canvas)]/55 via-transparent to-[var(--bg-canvas)]/85"
-        />
-
+      {/* 1. Hero Section — Floating over Full-Page Living Engineering Canvas */}
+      <section className="relative min-h-[min(88vh,820px)] flex items-center">
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-                className="text-xs font-semibold text-[var(--brand)] tracking-wide"
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)] tracking-wide"
               >
-                {t('من الفكرة إلى النظام — BasmaSoft', 'From Idea to Production System — BasmaSoft')}
+                <span className="w-5 h-[2px] bg-gradient-to-l from-[var(--brand)] to-[var(--accent)]" />
+                <span>{t('من الفكرة إلى النظام — BasmaSoft', 'From Idea to Production System — BasmaSoft')}</span>
               </motion.div>
 
               <motion.h1
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.48, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="font-display font-bold text-[clamp(2.2rem,4.1vw,3.55rem)] leading-[1.18] text-[var(--text-primary)]"
+                transition={{ duration: 0.52, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display font-bold text-[clamp(2.25rem,4.3vw,3.65rem)] leading-[1.16] text-[var(--text-primary)]"
               >
                 {lang === 'ar' ? (
                   <>
                     نطوّر{' '}
-                    <span className="bg-gradient-to-l from-[var(--brand)] to-[var(--accent)] bg-clip-text text-transparent">
+                    <span className="text-kinetic-gradient">
                       أنظمة ومنتجات وحلولاً برمجية
                     </span>{' '}
                     عملية تنمو مع أعمالك
@@ -104,7 +98,7 @@ export function HomePage() {
                 ) : (
                   <>
                     Engineering{' '}
-                    <span className="bg-gradient-to-r from-[var(--brand)] to-[var(--accent)] bg-clip-text text-transparent">
+                    <span className="text-kinetic-gradient">
                       Practical Software Systems
                     </span>{' '}
                     and Digital Products Built to Scale
@@ -113,9 +107,9 @@ export function HomePage() {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.48, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.52, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
                 className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-xl"
               >
                 {t(
@@ -127,19 +121,19 @@ export function HomePage() {
               <motion.div
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.46, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.48, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
                 className="flex flex-wrap items-center gap-3.5 pt-2"
               >
                 <MagneticLink
                   to="/request-project"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--brand)] text-white text-sm font-semibold hover:bg-[var(--brand-hover)] shadow-lg shadow-[var(--brand)]/25 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-l from-[var(--brand)] to-[var(--indigo)] text-white text-sm font-semibold hover:opacity-95 shadow-xl shadow-[var(--brand)]/30 transition-all whitespace-nowrap"
                 >
                   <span>{t('ابدأ مشروعك', 'Start Your Project')}</span>
                   <ArrowIcon className="w-4 h-4" aria-hidden="true" />
                 </MagneticLink>
                 <Link
                   to="/services"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 backdrop-blur-sm text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] hover:border-[var(--brand)]/50 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border glass-panel text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand)]/60 transition-colors whitespace-nowrap"
                 >
                   <span>{t('استكشف خدماتنا', 'Explore Services')}</span>
                 </Link>
@@ -149,42 +143,45 @@ export function HomePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.24 }}
-                className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--text-secondary)]"
+                className="pt-4 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[var(--text-secondary)]"
               >
                 <span>{t('أنظمة مخصصة وERP', 'Custom Systems & ERP')}</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true" className="text-[var(--brand)]">·</span>
                 <span>{t('نقاط البيع POS', 'POS & Cashier')}</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true" className="text-[var(--brand)]">·</span>
                 <span>{t('تطبيقات Android', 'Android Apps')}</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true" className="text-[var(--brand)]">·</span>
                 <span>{t('منتجات CardBox وMister Smart', 'CardBox & Mister Smart')}</span>
               </motion.div>
             </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 14 }}
+              initial={{ opacity: 0, scale: 0.95, y: 18 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.56, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-6"
             >
-              <HeroArchitectureStage />
+              <ParallaxFloat offset={18}>
+                <HeroArchitectureStage />
+              </ParallaxFloat>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Kinetic Capabilities Ribbon */}
+      {/* Kinetic Glass Capabilities Ribbon */}
       <ArchitecturalMarquee items={lang === 'ar' ? MARQUEE_AR : MARQUEE_EN} />
 
       {/* 2. Services Asymmetric Bento Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-22">
         <SectionReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="space-y-2 max-w-2xl">
-              <div className="text-xs font-semibold text-[var(--brand)]">
-                {t('خدماتنا التقنية', 'Technical Capabilities')}
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)]">
+                <span className="w-4 h-[2px] bg-[var(--brand)]" />
+                <span>{t('خدماتنا التقنية', 'Technical Capabilities')}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+              <h2 className="text-2xl sm:text-4xl font-bold text-[var(--text-primary)]">
                 {t(
                   'حلول برمجية متعددة تبدأ من فهم طبيعة عملك',
                   'Comprehensive Software Services Grounded in Operational Clarity'
@@ -206,12 +203,12 @@ export function HomePage() {
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-44 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] animate-pulse"
+                className="h-44 rounded-2xl border glass-panel animate-pulse"
               />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
             {services.map((service, idx) => {
               const spanClass =
                 idx === 0 || idx === 3
@@ -221,17 +218,17 @@ export function HomePage() {
                     : 'md:col-span-3 lg:col-span-2';
               return (
                 <SectionReveal key={service.slug} delay={Math.min(idx * 0.05, 0.25)} className={spanClass}>
-                  <SpotlightCard className="h-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--brand)]/60 transition-colors">
+                  <SpotlightCard className="h-full rounded-2xl border hover:border-[var(--brand)]/65 transition-colors">
                     <Link
                       to={`/services/${service.slug}`}
                       className="group p-6 flex flex-col justify-between h-full"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-4 mb-4">
-                          <div className="w-11 h-11 rounded-xl bg-[var(--bg-elevated)] text-[var(--brand)] inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-[var(--brand-soft)]">
+                          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[var(--brand-soft)] to-[var(--accent-soft)] border border-[var(--brand)]/25 text-[var(--brand)] inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
                             <ServiceIcon name={service.iconName} className="w-5 h-5" />
                           </div>
-                          <span className="font-mono-tabular text-xs text-[var(--text-secondary)]">
+                          <span className="font-mono-tabular text-xs font-semibold text-[var(--text-secondary)]">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                         </div>
@@ -255,16 +252,28 @@ export function HomePage() {
         )}
       </section>
 
-      {/* 3. Flagship Products — CardBox & Mister Smart */}
-      <section className="border-y border-[var(--border-hairline)] bg-[var(--bg-surface)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <GlowingSectionDivider />
+
+      {/* 3. Live Software Engineering Architecture & Code Blueprint */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-22">
+        <SectionReveal>
+          <EngineeringArchitectureLive />
+        </SectionReveal>
+      </section>
+
+      <GlowingSectionDivider />
+
+      {/* 4. Flagship Products — CardBox & Mister Smart */}
+      <section className="relative py-22">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionReveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
               <div className="space-y-2 max-w-2xl">
-                <div className="text-xs font-semibold text-[var(--brand)]">
-                  {t('محفظة منتجات BasmaSoft', 'BasmaSoft Product Portfolio')}
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)]">
+                  <span className="w-4 h-[2px] bg-[var(--brand)]" />
+                  <span>{t('محفظة منتجات BasmaSoft', 'BasmaSoft Product Portfolio')}</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+                <h2 className="text-2xl sm:text-4xl font-bold text-[var(--text-primary)]">
                   {t(
                     'منتجات رقمية حقيقية تعمل على نطاقاتها المستقلة',
                     'Dedicated Digital Products Operating on Independent Platforms'
@@ -284,11 +293,11 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {products.map((product, idx) => (
               <SectionReveal key={product.slug} delay={idx * 0.08}>
-                <SpotlightCard className="h-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--brand)]/60 transition-colors">
+                <SpotlightCard className="h-full rounded-3xl border hover:border-[var(--brand)]/65 transition-colors">
                   <div className="p-7 sm:p-8 flex flex-col justify-between gap-6 h-full">
                     <div className="space-y-5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
-                        <span className="font-mono-tabular">
+                        <span className="font-mono-tabular font-semibold text-[var(--brand)]">
                           {t(`منتج 0${idx + 1}`, `Product 0${idx + 1}`)}
                         </span>
                         <span>{productStatusLabel(product.productStatus)}</span>
@@ -317,7 +326,7 @@ export function HomePage() {
                               key={fIdx}
                               className="text-xs sm:text-sm text-[var(--text-primary)] flex items-start gap-2.5"
                             >
-                              <span className="font-mono-tabular text-xs text-[var(--brand)] pt-0.5">
+                              <span className="font-mono-tabular text-xs font-semibold text-[var(--accent)] pt-0.5">
                                 0{fIdx + 1}.
                               </span>
                               <span>{lang === 'ar' ? feat.ar : feat.en}</span>
@@ -330,7 +339,7 @@ export function HomePage() {
                     <div className="pt-5 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-3">
                       <Link
                         to={`/products/${product.slug}`}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--brand)] text-white text-sm font-semibold hover:bg-[var(--brand-hover)] transition-colors whitespace-nowrap"
+                        className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--brand)] text-white text-sm font-semibold hover:bg-[var(--brand-hover)] shadow-md shadow-[var(--brand)]/25 transition-colors whitespace-nowrap"
                       >
                         <span>{t('عرض التفاصيل والمعاينة', 'Details & Preview')}</span>
                         <ArrowIcon className="w-4 h-4" />
@@ -339,7 +348,7 @@ export function HomePage() {
                         href={product.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand)]/60 transition-colors whitespace-nowrap"
                       >
                         <span>{t('زيارة المنصة', 'Visit Platform')}</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -353,14 +362,17 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. From Idea to Launch — Interactive Journey */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <GlowingSectionDivider />
+
+      {/* 5. From Idea to Launch — Interactive Journey */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-22">
         <SectionReveal>
           <div className="space-y-2 max-w-2xl mb-10">
-            <div className="text-xs font-semibold text-[var(--brand)]">
-              {t('منهجية التنفيذ', 'Engineering Process')}
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)]">
+              <span className="w-4 h-[2px] bg-[var(--brand)]" />
+              <span>{t('منهجية التنفيذ', 'Engineering Process')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
+            <h2 className="text-2xl sm:text-4xl font-bold text-[var(--text-primary)]">
               {t('رحلة بناء الحل: من الفكرة إلى الإطلاق', 'How Ideas Move From Discovery to Launch')}
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)]">
@@ -374,20 +386,20 @@ export function HomePage() {
         </SectionReveal>
       </section>
 
-      {/* 5. BasmaSoft Solution Lab */}
-      <section id="solution-lab" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      {/* 6. BasmaSoft Solution Lab */}
+      <section id="solution-lab" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <SectionReveal>
           <SolutionLab sourcePage="/" />
         </SectionReveal>
       </section>
 
-      {/* 6. Case Studies (Shown ONLY when verified published case studies exist) */}
+      {/* 7. Case Studies (Shown ONLY when verified published case studies exist) */}
       {caseStudies.length > 0 && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <SectionReveal>
             <div className="flex items-end justify-between gap-6 mb-10">
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-[var(--brand)]">
+                <div className="text-xs font-bold text-[var(--brand)]">
                   {t('دراسات الحالة والأعمال', 'Published Case Studies')}
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
@@ -406,7 +418,7 @@ export function HomePage() {
               {caseStudies.slice(0, 3).map((study) => (
                 <SpotlightCard
                   key={study.slug}
-                  className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--brand)]/60 transition-colors"
+                  className="rounded-2xl border hover:border-[var(--brand)]/60 transition-colors"
                 >
                   <Link to={`/portfolio/${study.slug}`} className="block p-6 space-y-3 h-full">
                     <div className="text-xs text-[var(--text-secondary)]">
@@ -427,13 +439,16 @@ export function HomePage() {
         </section>
       )}
 
-      {/* 7. Why BasmaSoft — Grounded Engineering Values */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <GlowingSectionDivider />
+
+      {/* 8. Why BasmaSoft — Grounded Engineering Values */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-22">
         <SectionReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-3">
-              <div className="text-xs font-semibold text-[var(--brand)]">
-                {t('لماذا BasmaSoft؟', 'Why BasmaSoft')}
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand)]">
+                <span className="w-4 h-[2px] bg-[var(--brand)]" />
+                <span>{t('لماذا BasmaSoft؟', 'Why BasmaSoft')}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                 {t(
@@ -449,7 +464,7 @@ export function HomePage() {
               </p>
             </div>
 
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {[
                 {
                   num: '01',
@@ -481,9 +496,9 @@ export function HomePage() {
                 },
               ].map((item, idx) => (
                 <SectionReveal key={item.num} delay={idx * 0.06}>
-                  <SpotlightCard className="h-full rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--brand)]/50 transition-colors">
+                  <SpotlightCard className="h-full rounded-2xl border hover:border-[var(--brand)]/60 transition-colors">
                     <div className="p-6 space-y-2.5">
-                      <div className="font-mono-tabular text-xs font-semibold text-[var(--brand)]">
+                      <div className="font-mono-tabular text-xs font-bold text-[var(--accent)]">
                         {item.num}
                       </div>
                       <h3 className="text-base font-bold text-[var(--text-primary)]">
@@ -501,73 +516,79 @@ export function HomePage() {
         </SectionReveal>
       </section>
 
-      {/* 8. FAQs */}
+      {/* 9. FAQs */}
       {generalFaqs.length > 0 && (
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <SectionReveal>
-            <div className="flex items-end justify-between gap-4 mb-8">
-              <div>
-                <div className="text-xs font-semibold text-[var(--brand)] mb-1">
-                  {t('الأسئلة الشائعة', 'Frequently Asked Questions')}
-                </div>
-                <h2 className="text-2xl font-bold text-[var(--text-primary)]">
-                  {t('إجابات سريعة قبل بدء مشروعك', 'Quick Answers Before You Start')}
-                </h2>
-              </div>
-              <Link to="/faq" className="text-xs font-semibold text-[var(--brand)] hover:underline whitespace-nowrap">
-                {t('جميع الأسئلة', 'View all FAQ')}
-              </Link>
-            </div>
-
-            <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-              {generalFaqs.map((faq) => {
-                const isOpen = openFaqId === faq.id;
-                return (
-                  <div key={faq.id} className="py-4">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                      className="w-full flex items-center justify-between gap-4 text-start py-1 cursor-pointer group"
-                    >
-                      <span className="text-sm sm:text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
-                        {lang === 'ar' ? faq.questionAr : faq.questionEn}
-                      </span>
-                      <ChevronDown
-                        className={`w-4 h-4 text-[var(--text-secondary)] shrink-0 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[var(--brand)]' : ''
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="pt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
-                            {lang === 'ar' ? faq.answerAr : faq.answerEn}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+            <div className="rounded-3xl border glass-panel-strong p-6 sm:p-10">
+              <div className="flex items-end justify-between gap-4 mb-8">
+                <div>
+                  <div className="text-xs font-bold text-[var(--brand)] mb-1">
+                    {t('الأسئلة الشائعة', 'Frequently Asked Questions')}
                   </div>
-                );
-              })}
+                  <h2 className="text-2xl font-bold text-[var(--text-primary)]">
+                    {t('إجابات سريعة قبل بدء مشروعك', 'Quick Answers Before You Start')}
+                  </h2>
+                </div>
+                <Link to="/faq" className="text-xs font-semibold text-[var(--brand)] hover:underline whitespace-nowrap">
+                  {t('جميع الأسئلة', 'View all FAQ')}
+                </Link>
+              </div>
+
+              <div className="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
+                {generalFaqs.map((faq) => {
+                  const isOpen = openFaqId === faq.id;
+                  return (
+                    <div key={faq.id} className="py-4">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
+                        className="w-full flex items-center justify-between gap-4 text-start py-1 cursor-pointer group"
+                      >
+                        <span className="text-sm sm:text-base font-semibold text-[var(--text-primary)] group-hover:text-[var(--brand)] transition-colors">
+                          {lang === 'ar' ? faq.questionAr : faq.questionEn}
+                        </span>
+                        <ChevronDown
+                          className={`w-4 h-4 text-[var(--text-secondary)] shrink-0 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180 text-[var(--brand)]' : ''
+                          }`}
+                        />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <p className="pt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                              {lang === 'ar' ? faq.answerAr : faq.answerEn}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </SectionReveal>
         </section>
       )}
 
-      {/* 9. Final CTA */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+      {/* 10. Final CTA */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
         <SectionReveal>
-          <SpotlightCard className="rounded-3xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] bg-arch-grid">
-            <div className="p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-              <div className="space-y-3 max-w-2xl">
+          <SpotlightCard enableTilt={false} className="rounded-3xl border bg-arch-grid">
+            <div className="relative p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8 overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -end-20 w-72 h-72 rounded-full bg-[var(--brand)]/20 blur-3xl"
+              />
+              <div className="relative z-10 space-y-3 max-w-2xl">
                 <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
                   {t(
                     'هل لديك مشروع برمجي أو استفسار عن منتجاتنا؟',
@@ -586,7 +607,7 @@ export function HomePage() {
                       key={phone}
                       href={`tel:${phone.replace(/\s+/g, '')}`}
                       dir="ltr"
-                      className="inline-flex items-center gap-2 font-mono-tabular text-sm font-medium text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors"
+                      className="inline-flex items-center gap-2 font-mono-tabular text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--brand)] transition-colors"
                     >
                       <Phone className="w-4 h-4 text-[var(--brand)]" aria-hidden="true" />
                       <span>{phone}</span>
@@ -595,17 +616,17 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0">
                 <MagneticLink
                   to="/request-project"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[var(--brand)] text-white text-sm font-semibold hover:bg-[var(--brand-hover)] shadow-lg shadow-[var(--brand)]/25 transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-l from-[var(--brand)] to-[var(--indigo)] text-white text-sm font-semibold hover:opacity-95 shadow-xl shadow-[var(--brand)]/30 transition-all whitespace-nowrap"
                 >
                   <span>{t('اطلب مشروعك الآن', 'Request Project')}</span>
                   <ArrowIcon className="w-4 h-4" />
                 </MagneticLink>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center px-6 py-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center px-6 py-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/75 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--brand)]/60 transition-colors whitespace-nowrap"
                 >
                   {t('تواصل معنا', 'Contact Us')}
                 </Link>
